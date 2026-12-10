@@ -510,10 +510,11 @@ html, body { overflow-x: clip; }
 .hx-desc { order: 2; max-width: 34ch; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.82); }
 .hx-link {
   order: 3; align-self: flex-start; margin-top: 4px;
-  color: #fff; font-size: 15px; font-weight: 600; text-decoration: underline;
-  text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+  color: #fff; font-size: 14px; font-weight: 500; text-decoration: none;
+  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.55); transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.hx-link:hover { opacity: 0.8; }
+.hx-link:hover { background: #fff; color: #0b0b0c; border-color: #fff; }
 
 .hx-foot { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
 .hx-dots { display: flex; gap: 4px; }
@@ -549,14 +550,14 @@ html, body { overflow-x: clip; }
   .hx-main { color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
   .hx-sub { font-size: 12px; color: rgba(255,255,255,0.7); }
   .hx-sub a { color: inherit; text-decoration: none; }
-  .hx-main:hover, .hx-sub a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .hx-main:hover, .hx-sub a:hover { color: #fff; opacity: 0.75; }
   .hero .hx-blog { display: none; }
 
   .hx-slide { grid-template-rows: 1fr auto 1fr; align-items: center; padding-bottom: 0; }
   .hx-idx { grid-column: 1; grid-row: 2; font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -0.03em; color: #fff; }
   .hx-title { grid-column: 2; grid-row: 2; }
   .hx-title h1, .hx-h { font-size: clamp(30px, 2.6vw, 44px); line-height: 1.12; }
-  .hx-link { grid-column: 3; grid-row: 2; align-self: center; margin: 0; font-size: clamp(16px, 1.25vw, 20px); }
+  .hx-link { grid-column: 3; grid-row: 2; align-self: center; margin: 0; font-size: 15px; height: 46px; padding: 0 22px; }
   .hx-desc { grid-column: 2; grid-row: 3; align-self: end; max-width: 40ch; font-size: 15px; }
 
   .hx-foot { margin-top: 18px; }
@@ -567,7 +568,7 @@ html, body { overflow-x: clip; }
 
 /* ── SECTIONS below the hero: same studio grid ──
    No card frames: full-width rows split by hairlines, an index label on the
-   left, a bold title with a light subtitle, an underlined link on the right. */
+   left, a bold title with a light subtitle, a pill link on the right. */
 :root { --gut: 18px; }
 body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
 .wrap { max-width: none; gap: 0; padding: 0 var(--gut); }
@@ -585,11 +586,13 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
 .sec-title b { display: block; font-weight: 600; }
 .sec-title span { display: block; color: var(--ink3); }
 .sec-link {
-  align-self: flex-start; font-size: 15px; color: var(--ink);
-  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
-  transition: opacity 0.15s;
+  align-self: flex-start; display: inline-flex; align-items: center;
+  height: 40px; padding: 0 18px; border-radius: 100px;
+  border: 1px solid var(--line2); font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.sec-link:hover { opacity: 0.65; }
+.sec-link:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sec-idx i { font-style: normal; color: var(--ink3); margin-right: 10px; }
 .sec-lead { font-size: 15px; line-height: 1.6; color: var(--ink2); max-width: 60ch; margin-bottom: 18px; }
 
 /* About: photo, big stats, swipe-to-contact. */
@@ -603,7 +606,21 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
 .about-stats div + div { padding-left: 12px; border-left: 1px solid var(--line2); }
 .about-stats dt { font-size: clamp(30px, 8vw, 56px); font-weight: 300; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
 .about-stats dd { margin: 8px 0 0; font-size: 13.5px; color: var(--ink2); }
-.about .swipe { width: 100%; max-width: 520px; animation: none; }
+/* Swipe-to-contact, redrawn for this section: a flat bar across the stats
+   column with a square arrow handle instead of the round photo knob. */
+.about .swipe { width: 100%; animation: none; border-radius: 0; border: 0; border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); background: transparent; }
+.about .swipe-label { padding-left: 0; }
+.about .swipe-text { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.about .swipe-text .sub { font-size: 14px; }
+.about .swipe-hint { display: none; }
+.about .swipe-fill { border-radius: 0; background: var(--card2); }
+.about .knob { top: 0; right: 0; width: 84px; height: auto; bottom: 0; border-radius: 0; border: 0; box-shadow: none; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; }
+.about .knob svg { width: 22px; height: 22px; transition: transform 0.25s ease; }
+.about .swipe.ready .knob { background: var(--bg); color: var(--ink); }
+@media (hover: hover) {
+  .about .swipe:hover { background: transparent; }
+  .about .swipe:hover .knob svg { transform: translateX(-3px); }
+}
 
 /* Services: numbered rows. */
 .svcs { counter-reset: svc; }
@@ -638,7 +655,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
   .sec-head { display: grid; grid-template-columns: 24% minmax(0, 1fr) auto; column-gap: 24px; align-items: start; margin-bottom: 48px; }
   .sec-idx { font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -0.03em; color: var(--ink); }
   .sec-title { font-size: clamp(30px, 2.6vw, 44px); line-height: 1.12; }
-  .sec-link { align-self: start; margin-top: 6px; font-size: clamp(16px, 1.25vw, 20px); }
+  .sec-link { align-self: start; margin-top: 2px; height: 46px; padding: 0 22px; font-size: 15px; }
   .sec-lead, .sec-body, .svc-list { margin-left: calc(24% + 24px); }
   .sec-lead { font-size: 17px; margin-bottom: 32px; }
 
@@ -646,6 +663,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
   .about .sec-body { margin-left: 0; display: grid; grid-template-columns: 24% minmax(0, 1fr); column-gap: 24px; }
   .about-photo { max-width: none; }
   .about-main { justify-content: space-between; }
+  .about .swipe-text { font-size: 20px; }
   .about-stats dt { font-size: clamp(48px, 5vw, 88px); }
   .about-stats dd { font-size: 15px; }
 
@@ -727,7 +745,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
 
     <div class="hx-slides">
       <div class="hx-slide is-on" data-i="0">
-        <p class="hx-idx">Apelsin_01/04</p>
+        <p class="hx-idx">01 / 04</p>
         <div class="hx-title">
           <h1><b>Apelsin</b> <span data-i18n="heroSub">Marketing agency in Tashkent</span></h1>
         </div>
@@ -735,7 +753,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
         <p class="hx-desc" data-i18n="heroDesc">Strategy, analytics and data-driven marketing. We help businesses grow in a systematic, measurable way.</p>
       </div>
       <div class="hx-slide" data-i="1" aria-hidden="true">
-        <p class="hx-idx">Apelsin_02/04</p>
+        <p class="hx-idx">02 / 04</p>
         <div class="hx-title">
           <p class="hx-h"><b data-i18n="sn:performance-marketing">Performance Marketing</b> <span data-i18n="st:performance-marketing">Results-driven advertising</span></p>
         </div>
@@ -743,7 +761,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
         <p class="hx-desc" data-i18n="ss:performance-marketing">We measure every penny and optimise for sales and revenue, not impressions.</p>
       </div>
       <div class="hx-slide" data-i="2" aria-hidden="true">
-        <p class="hx-idx">Apelsin_03/04</p>
+        <p class="hx-idx">03 / 04</p>
         <div class="hx-title">
           <p class="hx-h"><b data-i18n="sn:reels-production">Reels Production</b> <span data-i18n="st:reels-production">Short-form video</span></p>
         </div>
@@ -751,7 +769,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
         <p class="hx-desc" data-i18n="ss:reels-production">Reels, Shorts and TikToks that people watch, save and buy from.</p>
       </div>
       <div class="hx-slide" data-i="3" aria-hidden="true">
-        <p class="hx-idx">Apelsin_04/04</p>
+        <p class="hx-idx">04 / 04</p>
         <div class="hx-title">
           <p class="hx-h"><b data-i18n="sn:web-development">Web Development</b> <span data-i18n="st:web-development">Websites &amp; landing pages</span></p>
         </div>
@@ -777,7 +795,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
   <!-- ABOUT: founder -->
   <section class="sec about" id="about">
     <div class="sec-head">
-      <p class="sec-idx"><span data-i18n="navFounder">Founder</span>_01</p>
+      <p class="sec-idx"><i>01</i> <span data-i18n="navFounder">Founder</span></p>
       <h2 class="sec-title"><b>Bilol alixan</b> <span data-i18n="hfRole">Founder of Apelsin, CEO of Odex Asia and The Hub</span></h2>
       <a class="sec-link" href="/en/bilolalixan" data-i18n="secProfile">Profile</a>
     </div>
@@ -799,7 +817,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
             </div>
           </div>
           <div class="swipe-fill" id="swipeFill"><span class="fill-text" id="fillText" data-i18n="keepGoing">Keep going</span></div>
-          <div class="knob" id="knob"><img src="/assets/bilolalixan.jpg" alt="Bilol alixan"></div>
+          <div class="knob" id="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></div>
         </div>
         <!--/noindex-->
       </div>
@@ -809,7 +827,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
   <!-- SERVICES -->
   <section class="sec svcs" id="services">
     <div class="sec-head">
-      <p class="sec-idx"><span data-i18n="services">Services</span>_02</p>
+      <p class="sec-idx"><i>02</i> <span data-i18n="services">Services</span></p>
       <h2 class="sec-title"><b data-i18n="svcHomeTitle">Our services</b> <span data-i18n="svcHomeEyebrow">What we do</span></h2>
       <a class="sec-link" href="/en/services" data-i18n="svcAll">All services</a>
     </div>
@@ -854,7 +872,7 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
   <!--noindex-->
   <section class="sec blogs" id="blogs" data-nosnippet="" hidden="">
     <div class="sec-head">
-      <p class="sec-idx"><span data-i18n="blog">Blog</span>_03</p>
+      <p class="sec-idx"><i>03</i> <span data-i18n="blog">Blog</span></p>
       <h2 class="sec-title"><b data-i18n="latestPosts">Latest posts</b> <span data-i18n="blogEyebrow">Apelsin blog</span></h2>
       <a class="sec-link" href="/en/blog" data-i18n="allPosts">All</a>
     </div>
