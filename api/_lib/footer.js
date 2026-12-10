@@ -27,8 +27,8 @@ const HTML = `<!-- FOOTER:START (generated from api/_lib/footer.js) -->
   <footer class="card site-foot" id="siteFooter">
    <div class="sf-in">
     <div class="sf-brand">
-      <a class="sf-logo" href="/" aria-label="Apelsin"><img src="/assets/apelsin-logo.png" alt="Apelsin" width="160" height="22"></a>
-      <p class="sf-about" data-i18n="footAbout">Apelsin — performance-маркетинговое агентство в Ташкенте. Настраиваем рекламу, создаём сайты, контент и бренд, которые приносят бизнесу заявки и продажи.</p>
+      <a class="sf-logo" href="/" aria-label="Апельсин"><img src="/assets/apelsin-logo.png" alt="Апельсин" width="160" height="22"></a>
+      <p class="sf-about" data-i18n="footAbout">Апельсин — performance-маркетинговое агентство в Ташкенте. Настраиваем рекламу, создаём сайты, контент и бренд, которые приносят бизнесу заявки и продажи.</p>
       <a class="sf-cta" href="/booking"><span data-i18n="footBook">Бесплатная консультация</span>${ARROW}</a>
     </div>
     <nav class="sf-col" aria-label="Услуги в Ташкенте" data-i18n-aria="footServices">
@@ -62,7 +62,7 @@ ${SERVICES.map((s) => `        <li><a href="/services/${s}" data-i18n="fs:${s}">
     <div class="sf-col sf-req">
       <p class="sf-h" data-i18n="footReq">Реквизиты</p>
       <dl>
-        <dt data-i18n="footReqBrand">Бренд</dt><dd>Apelsin</dd>
+        <dt data-i18n="footReqBrand">Бренд</dt><dd>Апельсин</dd>
         <dt data-i18n="footReqFounder">Основатель</dt><dd>Bilol alixan Kemal O'g'li</dd>
         <dt data-i18n="footReqCity">Адрес</dt><dd data-i18n="footAddr">Ташкент, Узбекистан</dd>
         <dt data-i18n="footReqPhone">Телефон</dt><dd>+998 33 830 80 00</dd>
@@ -70,7 +70,7 @@ ${SERVICES.map((s) => `        <li><a href="/services/${s}" data-i18n="fs:${s}">
       </dl>
     </div>
     <div class="sf-bottom">
-      <span>© 2026 Apelsin. <span data-i18n="footRights">Все права защищены.</span></span>
+      <span>© 2026 Апельсин. <span data-i18n="footRights">Все права защищены.</span></span>
       <span class="sf-langs"><a href="/" hreflang="ru" data-lang-link="ru">Русский</a><a href="/uz" hreflang="uz" data-lang-link="uz">O'zbekcha</a><a href="/en" hreflang="en" data-lang-link="en">English</a></span>
     </div>
    </div>

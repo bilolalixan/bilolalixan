@@ -65,33 +65,33 @@ function pageDict(html) {
 
 /* ── Pages and their titles / descriptions per language ── */
 const SVC = ['performance-marketing', 'lead-generation', 'google-ads', 'web-development', 'influencer-marketing', 'reels-production', 'logo-design', 'branding'];
-const SVC_TAIL = { ru: 'Apelsin, Ташкент — бесплатная консультация.', uz: 'Apelsin, Toshkent — bepul konsultatsiya.', en: 'Apelsin, Tashkent — free consultation.' };
+const SVC_TAIL = { ru: 'Апельсин, Ташкент — бесплатная консультация.', uz: 'Апельсин, Toshkent — bepul konsultatsiya.', en: 'Апельсин, Tashkent — free consultation.' };
 
 const PAGES = [
   { path: '/', file: 'index.html', meta: {
-    ru: ["Маркетинг-отдел на аутсорсе в Ташкенте — Apelsin", "Apelsin — ваш маркетинг-отдел под ключ: стратегия, реклама, контент, сайт и аналитика одной командой. Бесплатный аудит маркетинга."],
-    uz: ["Autsorsing marketing bo'limi Toshkentda — Apelsin", "Apelsin — sizning tayyor marketing bo'limingiz: strategiya, reklama, kontent, sayt va analitika bitta jamoada. Bepul marketing auditi."],
-    en: ["Outsourced marketing department in Tashkent — Apelsin", "Apelsin is your turnkey marketing department: strategy, ads, content, website and analytics in one team. Free marketing audit."],
+    ru: ["Маркетинг-отдел на аутсорсе в Ташкенте — Апельсин", "Апельсин — ваш маркетинг-отдел под ключ: стратегия, реклама, контент, сайт и аналитика одной командой. Бесплатный аудит маркетинга."],
+    uz: ["Autsorsing marketing bo'limi Toshkentda — Апельсин", "Апельсин — sizning tayyor marketing bo'limingiz: strategiya, reklama, kontent, sayt va analitika bitta jamoada. Bepul marketing auditi."],
+    en: ["Outsourced marketing department in Tashkent — Апельсин", "Апельсин is your turnkey marketing department: strategy, ads, content, website and analytics in one team. Free marketing audit."],
   } },
   { path: '/bilolalixan', file: 'bilolalixan/index.html', meta: {
-    ru: ['Bilolalixan Toxirov — стратег-маркетолог, основатель Apelsin', 'Аналитик и стратег-маркетолог, CEO Apelsin, Odex Asia и The Hub. 400+ брендов, включая Hilton и KIA. Связь в Telegram, Instagram, LinkedIn и YouTube.'],
-    uz: ['Bilolalixan Toxirov — strateg-marketolog, Apelsin asoschisi', "Analitik va strateg-marketolog, Apelsin, Odex Asia va The Hub CEO'si. Hilton va KIA kabi 400+ brend bilan ishlagan. Telegram, Instagram, LinkedIn va YouTube'da aloqa."],
-    en: ['Bilolalixan Toxirov — strategic marketer, founder of Apelsin', 'Analytical and strategic marketer, CEO of Apelsin, Odex Asia and The Hub. 400+ brands, including Hilton and KIA. Contact via Telegram, Instagram, LinkedIn and YouTube.'],
+    ru: ['Bilolalixan Toxirov — стратег-маркетолог, основатель Апельсин', 'Аналитик и стратег-маркетолог, CEO Апельсин, Odex Asia и The Hub. 400+ брендов, включая Hilton и KIA. Связь в Telegram, Instagram, LinkedIn и YouTube.'],
+    uz: ['Bilolalixan Toxirov — strateg-marketolog, Апельсин asoschisi', "Analitik va strateg-marketolog, Апельсин, Odex Asia va The Hub CEO'si. Hilton va KIA kabi 400+ brend bilan ishlagan. Telegram, Instagram, LinkedIn va YouTube'da aloqa."],
+    en: ['Bilolalixan Toxirov — strategic marketer, founder of Апельсин', 'Analytical and strategic marketer, CEO of Апельсин, Odex Asia and The Hub. 400+ brands, including Hilton and KIA. Contact via Telegram, Instagram, LinkedIn and YouTube.'],
   } },
   { path: '/booking', file: 'booking/index.html', meta: {
-    ru: ['Бесплатная маркетинговая консультация — Apelsin', 'Бесплатная маркетинговая консультация от Apelsin: ответьте на 8 коротких вопросов, и наш специалист свяжется с вами со стратегией для вашего бизнеса.'],
-    uz: ['Bepul marketing konsultatsiyasi — Apelsin', "Apelsin'dan bepul marketing konsultatsiyasi: 8 ta qisqa savolga javob bering, mutaxassisimiz biznesingiz uchun strategiya bo'yicha siz bilan bog'lanadi."],
-    en: ['Free marketing consultation — Apelsin', 'Free marketing consultation from Apelsin: answer 8 short questions and our specialist will contact you with a strategy for your business.'],
+    ru: ['Бесплатная маркетинговая консультация — Апельсин', 'Бесплатная маркетинговая консультация от Апельсин: ответьте на 8 коротких вопросов, и наш специалист свяжется с вами со стратегией для вашего бизнеса.'],
+    uz: ['Bepul marketing konsultatsiyasi — Апельсин', "Апельсин'dan bepul marketing konsultatsiyasi: 8 ta qisqa savolga javob bering, mutaxassisimiz biznesingiz uchun strategiya bo'yicha siz bilan bog'lanadi."],
+    en: ['Free marketing consultation — Апельсин', 'Free marketing consultation from Апельсин: answer 8 short questions and our specialist will contact you with a strategy for your business.'],
   } },
   { path: '/blog', file: 'blog/index.html', meta: {
-    ru: ['Блог о маркетинге — Apelsin', 'Блог Apelsin: практические статьи о performance-маркетинге, рекламе, продажах и бизнес-стратегии. Автор — Bilol alixan.'],
-    uz: ['Marketing blogi — Apelsin', "Apelsin marketing blogi: performance-marketing, reklama, sotuv va biznes strategiyasi bo'yicha amaliy maqolalar. Muallif — Bilol alixan."],
-    en: ['Marketing blog — Apelsin', 'Apelsin blog: practical articles on performance marketing, advertising, sales and business strategy. By Bilol alixan.'],
+    ru: ['Блог о маркетинге — Апельсин', 'Блог Апельсин: практические статьи о performance-маркетинге, рекламе, продажах и бизнес-стратегии. Автор — Bilol alixan.'],
+    uz: ['Marketing blogi — Апельсин', "Апельсин marketing blogi: performance-marketing, reklama, sotuv va biznes strategiyasi bo'yicha amaliy maqolalar. Muallif — Bilol alixan."],
+    en: ['Marketing blog — Апельсин', 'Апельсин blog: practical articles on performance marketing, advertising, sales and business strategy. By Bilol alixan.'],
   } },
   { path: '/services', file: 'services/index.html', meta: {
-    ru: ['Маркетинговые услуги в Ташкенте — Apelsin', 'Услуги Apelsin: performance-маркетинг, таргетированная реклама (lead generation), Google Ads, разработка сайтов, influencer-маркетинг, Reels, логотип и брендинг. Ташкент.'],
-    uz: ['Marketing xizmatlari Toshkentda — Apelsin', "Apelsin xizmatlari: performance marketing, target reklama (lead generation), Google Ads, sayt yaratish, influencer marketing, Reels, logo va branding. Toshkent."],
-    en: ['Marketing services in Tashkent — Apelsin', 'Apelsin services: performance marketing, targeted ads (lead generation), Google Ads, web development, influencer marketing, Reels, logo design and branding. Tashkent.'],
+    ru: ['Маркетинговые услуги в Ташкенте — Апельсин', 'Услуги Апельсин: performance-маркетинг, таргетированная реклама (lead generation), Google Ads, разработка сайтов, influencer-маркетинг, Reels, логотип и брендинг. Ташкент.'],
+    uz: ['Marketing xizmatlari Toshkentda — Апельсин', "Апельсин xizmatlari: performance marketing, target reklama (lead generation), Google Ads, sayt yaratish, influencer marketing, Reels, logo va branding. Toshkent."],
+    en: ['Marketing services in Tashkent — Апельсин', 'Апельсин services: performance marketing, targeted ads (lead generation), Google Ads, web development, influencer marketing, Reels, logo design and branding. Tashkent.'],
   } },
   ...SVC.map((slug) => ({ path: '/services/' + slug, file: `services/${slug}.html`, svc: slug })),
 ];
@@ -189,7 +189,7 @@ for (const pg of PAGES) {
     let meta = pg.meta && pg.meta[l];
     if (pg.svc) {
       const d = dict[l];
-      meta = [`${d['sn:' + pg.svc]} — ${d['st:' + pg.svc]} | Apelsin`, `${d['ss:' + pg.svc]} ${SVC_TAIL[l]}`];
+      meta = [`${d['sn:' + pg.svc]} — ${d['st:' + pg.svc]} | Апельсин`, `${d['ss:' + pg.svc]} ${SVC_TAIL[l]}`];
     }
     await page.setContent(src, { waitUntil: 'domcontentloaded' });
     const html = await page.evaluate(translate, { l, dict, P, meta, alts, canonical: SITE + langPath(pg.path, l), locale: LOCALE[l], DEFAULT });

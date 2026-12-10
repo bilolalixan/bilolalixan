@@ -73,7 +73,7 @@ function postPage(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0c">
 ${THEME_SCRIPT}
-<title>${esc(p.title)} — Apelsin</title>
+<title>${esc(p.title)} — Апельсин</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -81,7 +81,7 @@ ${THEME_SCRIPT}
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Apelsin">
+<meta property="og:site_name" content="Апельсин">
 <meta property="og:locale" content="uz_UZ">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
