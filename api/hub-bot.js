@@ -26,7 +26,7 @@ const SITE = T.SITE;
 
 const L = {
   uz: {
-    welcome: (n) => `Assalomu alaykum, ${n}! 👋\n\nSiz <b>Apelsin</b> blogiga obuna bo'ldingiz. Yangi maqolalar va foydali xabarlarni shu yerga yuborib turamiz.`,
+    welcome: (n) => `Assalomu alaykum, ${n}! 👋\n\nSiz <b>Апельсин</b> blogiga obuna bo'ldingiz. Yangi maqolalar va foydali xabarlarni shu yerga yuborib turamiz.`,
     again: (n) => `Qaytganingizdan xursandmiz, ${n}! Siz obunachisiz ✅`,
     latest: "📚 <b>So'nggi maqolalar</b>",
     noPosts: "Hozircha maqolalar yo'q.",
@@ -37,7 +37,7 @@ const L = {
     thanks: 'Rahmat! Xabaringiz jamoamizga yetkazildi 🙌',
   },
   ru: {
-    welcome: (n) => `Здравствуйте, ${n}! 👋\n\nВы подписались на блог <b>Apelsin</b>. Будем присылать сюда новые статьи и полезные новости.`,
+    welcome: (n) => `Здравствуйте, ${n}! 👋\n\nВы подписались на блог <b>Апельсин</b>. Будем присылать сюда новые статьи и полезные новости.`,
     again: (n) => `Рады, что вы вернулись, ${n}! Вы подписаны ✅`,
     latest: '📚 <b>Последние статьи</b>',
     noPosts: 'Пока статей нет.',
@@ -48,7 +48,7 @@ const L = {
     thanks: 'Спасибо! Ваше сообщение передано команде 🙌',
   },
   en: {
-    welcome: (n) => `Hello, ${n}! 👋\n\nYou're subscribed to the <b>Apelsin</b> blog. We'll send new articles and useful updates here.`,
+    welcome: (n) => `Hello, ${n}! 👋\n\nYou're subscribed to the <b>Апельсин</b> blog. We'll send new articles and useful updates here.`,
     again: (n) => `Welcome back, ${n}! You're subscribed ✅`,
     latest: '📚 <b>Latest posts</b>',
     noPosts: 'No posts yet.',

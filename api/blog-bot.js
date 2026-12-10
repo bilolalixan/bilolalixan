@@ -27,7 +27,7 @@ const KEYBOARD = { keyboard: [[{ text: BTN_NEW }, { text: BTN_LIST }], [{ text: 
 const MAX_DOC_BYTES = 200 * 1024;
 
 const HELP = [
-  '<b>Apelsin blog boti</b>',
+  '<b>Апельсин blog boti</b>',
   '',
   'Maqola chop etish uchun uni shu yerga yuboring:',
   '• <b>1-qator</b> — sarlavha',
@@ -330,7 +330,7 @@ module.exports = async (req, res) => {
 
   try {
     if (!admin || String(from.id) !== admin) {
-      if (update.message) await tg('sendMessage', { chat_id: chatId, text: "Bu bot faqat Apelsin sayti administratori uchun. apelsin.asia/blog" });
+      if (update.message) await tg('sendMessage', { chat_id: chatId, text: "Bu bot faqat Апельсин sayti administratori uchun. apelsin.asia/blog" });
       else await tg('answerCallbackQuery', { callback_query_id: update.callback_query.id });
     } else if (update.callback_query) {
       await onCallback(update.callback_query);
