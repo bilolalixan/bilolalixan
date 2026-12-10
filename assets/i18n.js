@@ -261,6 +261,11 @@
     footRights: 'All rights reserved.',
   });
 
+  /* Home page hero slider */
+  Object.assign(D.ru, { heroSub: 'Маркетинговое агентство в Ташкенте', heroDesc: 'Стратегия, аналитика и маркетинг на основе цифр. Помогаем бизнесу расти системно и измеримо.', heroScroll: '(листайте вниз)', navAgency: 'Агентство', navFounder: 'Основатель' });
+  Object.assign(D.uz, { heroSub: 'Toshkentdagi marketing agentligi', heroDesc: "Raqamlarga asoslangan strategiya, analitika va marketing. Biznesga tizimli va o'lchanadigan o'sishda yordam beramiz.", heroScroll: '(pastga suring)', navAgency: 'Agentlik', navFounder: 'Asoschi' });
+  Object.assign(D.en, { heroSub: 'Marketing agency in Tashkent', heroDesc: 'Strategy, analytics and data-driven marketing. We help businesses grow in a systematic, measurable way.', heroScroll: '(scroll down)', navAgency: 'Agency', navFounder: 'Founder' });
+
   /* Home page founder card (desktop) */
   Object.assign(D.ru, { hfRole: 'Основатель Apelsin, CEO Odex Asia и The Hub', hfBrands: 'брендов', hfSince: 'год старта', hfCos: 'компании' });
   Object.assign(D.uz, { hfRole: "Apelsin asoschisi, Odex Asia va The Hub CEO'si", hfBrands: 'brend', hfSince: 'yildan beri', hfCos: 'kompaniya' });
