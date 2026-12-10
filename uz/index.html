@@ -459,6 +459,15 @@ body {
   background: #0b0b0c; color: #fff; border-color: transparent;
   padding: 18px 18px 16px; min-height: 520px;
 }
+/* Edge to edge: the hero breaks out of the page column and fills the whole
+   first screen, with no frame or rounded corners. */
+html, body { overflow-x: clip; }
+.hero {
+  width: 100vw; margin: -12px calc(50% - 50vw) 0;
+  height: 100vh; height: 100svh; min-height: 520px; flex: none;
+  border: 0; border-radius: 0;
+  padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
+}
 .hx-media { position: absolute; inset: 0; z-index: -1; background: #16161a; }
 .hx-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -529,8 +538,8 @@ body {
   }
   .hero {
     grid-column: 1 / -1; grid-row: 1;
-    height: min(calc(100vh - 32px), 940px); height: min(calc(100dvh - 32px), 940px);
-    min-height: 600px; padding: 26px 30px 24px;
+    margin: -16px calc(50% - 50vw) 0; height: 100vh; height: 100dvh;
+    min-height: 600px; padding: 26px clamp(30px, 3vw, 56px) 26px;
   }
   /* Three tracks shared by the top bar and the slides, like a print grid. */
   .hero .hero-top, .hx-slide { display: grid; grid-template-columns: 24% minmax(0, 1fr) auto; column-gap: 24px; }
