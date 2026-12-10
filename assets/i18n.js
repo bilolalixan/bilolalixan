@@ -262,9 +262,9 @@
   });
 
   /* Home page hero slider */
-  Object.assign(D.ru, { heroSub: 'Маркетинговое агентство в Ташкенте', heroDesc: 'Стратегия, аналитика и маркетинг на основе цифр. Помогаем бизнесу расти системно и измеримо.', heroScroll: '(листайте вниз)', navAgency: 'Агентство', navFounder: 'Основатель', secProfile: 'Профиль' });
-  Object.assign(D.uz, { heroSub: 'Toshkentdagi marketing agentligi', heroDesc: "Raqamlarga asoslangan strategiya, analitika va marketing. Biznesga tizimli va o'lchanadigan o'sishda yordam beramiz.", heroScroll: '(pastga suring)', navAgency: 'Agentlik', navFounder: 'Asoschi', secProfile: 'Profil' });
-  Object.assign(D.en, { heroSub: 'Marketing agency in Tashkent', heroDesc: 'Strategy, analytics and data-driven marketing. We help businesses grow in a systematic, measurable way.', heroScroll: '(scroll down)', navAgency: 'Agency', navFounder: 'Founder', secProfile: 'Profile' });
+  Object.assign(D.ru, { mClose: 'Закрыть', mDark: 'Тёмная тема', heroSub: 'Маркетинговое агентство в Ташкенте', heroDesc: 'Стратегия, аналитика и маркетинг на основе цифр. Помогаем бизнесу расти системно и измеримо.', heroScroll: '(листайте вниз)', navAgency: 'Агентство', navFounder: 'Основатель', secProfile: 'Профиль' });
+  Object.assign(D.uz, { mClose: 'Yopish', mDark: "Qorong'i mavzu", heroSub: 'Toshkentdagi marketing agentligi', heroDesc: "Raqamlarga asoslangan strategiya, analitika va marketing. Biznesga tizimli va o'lchanadigan o'sishda yordam beramiz.", heroScroll: '(pastga suring)', navAgency: 'Agentlik', navFounder: 'Asoschi', secProfile: 'Profil' });
+  Object.assign(D.en, { mClose: 'Close', mDark: 'Dark theme', heroSub: 'Marketing agency in Tashkent', heroDesc: 'Strategy, analytics and data-driven marketing. We help businesses grow in a systematic, measurable way.', heroScroll: '(scroll down)', navAgency: 'Agency', navFounder: 'Founder', secProfile: 'Profile' });
 
   /* Home page founder card (desktop) */
   Object.assign(D.ru, { hfRole: 'Основатель Apelsin, CEO Odex Asia и The Hub', hfBrands: 'брендов', hfSince: 'год старта', hfCos: 'компании' });
@@ -424,6 +424,7 @@
     });
 
     updateMenu();
+    updateNav();
   }
 
   function setLang(l) {
@@ -494,6 +495,7 @@
     // buttons. Language links are in the footer.
     if (!/^\/(?:uz\/|en\/)?bilolalixan\/?$/.test(location.pathname)) {
       [themeBtn, shareBtn].forEach((el) => el && el.classList.add('menu-moved'));
+      buildNav(row, themeBtn, shareBtn);
       return;
     }
 
@@ -527,9 +529,110 @@
     new MutationObserver(updateMenu).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
+  /* Studio-style menu for every page except /bilolalixan: a plain text
+     toggle that opens a full-screen sheet with large links split by
+     hairlines, and language, theme and share as a quiet text row below. */
+  let nav = null;
+  const NAV_LINKS = [['home', '/'], ['services', '/services'], ['blog', '/blog'], ['navFounder', '/bilolalixan'], ['footBook', '/booking']];
+  const LANG_NAMES = { uz: "O'zbekcha", ru: 'Русский', en: 'English' };
+
+  function updateNav() {
+    if (!nav) return;
+    const pre = lang === 'ru' ? '' : '/' + lang;
+    nav.toggle.querySelector('span').textContent = t('menu');
+    nav.panel.querySelector('.sn-close').textContent = t('mClose');
+    nav.panel.querySelector('.sn-head span').textContent = t('menu');
+    nav.panel.querySelectorAll('.sn-links a').forEach((a, i) => {
+      const [k, href] = NAV_LINKS[i];
+      a.querySelector('b').textContent = t(k);
+      a.href = href === '/' ? (pre || '/') : pre + href;
+    });
+    nav.panel.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    const light = document.documentElement.dataset.theme === 'light';
+    nav.panel.querySelector('[data-act="theme"]').textContent = light ? t('mDark') : t('lightMode');
+    nav.panel.querySelector('[data-act="share"]').textContent = t('share');
+  }
+
+  function buildNav(row, themeBtn, shareBtn) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button'; toggle.className = 'sn-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span></span><i aria-hidden="true"></i>';
+    row.insertBefore(toggle, themeBtn);
+
+    const panel = document.createElement('div');
+    panel.className = 'sn-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');
+    panel.innerHTML =
+      '<div class="sn-head"><span></span><button type="button" class="sn-close"></button></div>' +
+      '<nav class="sn-links">' + NAV_LINKS.map((_, i) => '<a href="/"><em>0' + (i + 1) + '</em><b></b></a>').join('') + '</nav>' +
+      '<div class="sn-foot"><div class="sn-langs">' +
+        LANGS.map((l) => '<button type="button" data-lang="' + l + '">' + LANG_NAMES[l] + '</button>').join('') +
+      '</div><div class="sn-acts"><button type="button" data-act="theme"></button><button type="button" data-act="share"></button></div></div>';
+    document.body.appendChild(panel);
+    nav = { toggle, panel };
+
+    const open = (on) => {
+      panel.classList.toggle('open', on);
+      toggle.setAttribute('aria-expanded', String(on));
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      if (on) panel.querySelector('.sn-close').focus();
+    };
+    toggle.addEventListener('click', () => open(true));
+    panel.querySelector('.sn-close').addEventListener('click', () => { open(false); toggle.focus(); });
+    panel.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    panel.querySelector('[data-act="theme"]').addEventListener('click', () => { themeBtn.click(); updateNav(); });
+    panel.querySelector('[data-act="share"]').addEventListener('click', () => { open(false); shareBtn ? shareBtn.click() : share(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) open(false); });
+    new MutationObserver(updateNav).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+    updateNav();
+  }
+
   const style = document.createElement('style');
   style.textContent = `
 .menu-moved { display: none !important; }
+.sn-toggle {
+  display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+  height: 40px; padding: 0 2px; border: 0; background: none; color: inherit;
+  font: 500 15px/1 inherit; font-family: inherit; cursor: pointer;
+}
+.sn-toggle i { position: relative; width: 22px; height: 8px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transition: width 0.2s ease; }
+.sn-toggle:hover i { width: 28px; }
+.sn-panel {
+  --g: 18px;
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: calc(16px + env(safe-area-inset-top)) var(--g) calc(20px + env(safe-area-inset-bottom));
+  background: var(--bg); color: var(--ink);
+  opacity: 0; visibility: hidden; transform: translateY(-12px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(.2,.8,.2,1), visibility 0s linear 0.35s;
+  overflow-y: auto;
+}
+.sn-panel.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.sn-head { display: flex; align-items: center; justify-content: space-between; height: 40px; font-size: 15px; color: var(--ink3); }
+.sn-close { border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; padding: 8px 2px; }
+.sn-close:hover { opacity: 0.6; }
+.sn-links { align-self: center; display: flex; flex-direction: column; border-top: 1px solid var(--line2); margin: 28px 0; }
+.sn-links a {
+  display: flex; align-items: baseline; gap: 16px; padding: 14px 0;
+  border-bottom: 1px solid var(--line2); color: var(--ink); text-decoration: none;
+}
+.sn-links em { font-style: normal; font-size: 13px; color: var(--ink3); min-width: 24px; }
+.sn-links b { font-size: clamp(30px, 8vw, 72px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; transition: transform 0.25s ease, opacity 0.2s; }
+.sn-links a:hover b { transform: translateX(8px); }
+.sn-links:hover a:not(:hover) b { opacity: 0.4; }
+.sn-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; padding-top: 16px; border-top: 1px solid var(--line2); }
+.sn-langs, .sn-acts { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.sn-foot button { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 15px; color: var(--ink3); cursor: pointer; transition: color 0.15s; }
+.sn-foot button:hover, .sn-foot button[aria-pressed="true"] { color: var(--ink); }
+.sn-foot button[aria-pressed="true"] { font-weight: 600; }
+@media (min-width: 1024px) {
+  .sn-panel { --g: clamp(30px, 3vw, 56px); padding-top: 26px; padding-bottom: 26px; }
+  .sn-links a { display: grid; grid-template-columns: 24% minmax(0, 1fr); column-gap: 24px; padding: 18px 0; }
+  .sn-links em { font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -0.03em; }
+  .sn-foot { display: grid; grid-template-columns: 24% minmax(0, 1fr) auto; column-gap: 24px; }
+  .sn-langs { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .sn-panel { transform: none; } }
 .site-menu { position: relative; flex-shrink: 0; }
 .menu-toggle { position: relative; }
 .menu-toggle svg { transition: transform 0.25s ease, opacity 0.2s ease; }
