@@ -69,9 +69,9 @@ const SVC_TAIL = { ru: 'Apelsin, Ташкент — бесплатная кон�
 
 const PAGES = [
   { path: '/', file: 'index.html', meta: {
-    ru: ['Apelsin — маркетинговое агентство в Ташкенте', 'Стратегия, аналитика и маркетинг на основе цифр. Помогаем бизнесу расти системно и измеримо.'],
-    uz: ['Apelsin — Toshkentdagi marketing agentligi', "Strategiya, tahlil va raqamlarga asoslangan marketing. Biznesingizni tizimli va o'lchanadigan tarzda o'stirishga yordam beramiz."],
-    en: ['Apelsin — marketing agency in Tashkent', 'Strategy, analytics and data-driven marketing. We help businesses grow in a systematic, measurable way.'],
+    ru: ["Маркетинг-отдел на аутсорсе в Ташкенте — Apelsin", "Apelsin — ваш маркетинг-отдел под ключ: стратегия, реклама, контент, сайт и аналитика одной командой. Бесплатный аудит маркетинга."],
+    uz: ["Autsorsing marketing bo'limi Toshkentda — Apelsin", "Apelsin — sizning tayyor marketing bo'limingiz: strategiya, reklama, kontent, sayt va analitika bitta jamoada. Bepul marketing auditi."],
+    en: ["Outsourced marketing department in Tashkent — Apelsin", "Apelsin is your turnkey marketing department: strategy, ads, content, website and analytics in one team. Free marketing audit."],
   } },
   { path: '/bilolalixan', file: 'bilolalixan/index.html', meta: {
     ru: ['Bilolalixan Toxirov — стратег-маркетолог, основатель Apelsin', 'Аналитик и стратег-маркетолог, CEO Apelsin, Odex Asia и The Hub. 400+ брендов, включая Hilton и KIA. Связь в Telegram, Instagram, LinkedIn и YouTube.'],
