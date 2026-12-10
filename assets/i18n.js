@@ -489,6 +489,14 @@
     const shareBtn = document.getElementById('shareBtn');
     const profileLang = document.getElementById('langWrap');
 
+    // The dropdown menu lives only on the founder profile (/bilolalixan).
+    // Everywhere else the top row stays clean: no menu, no theme or share
+    // buttons. Language links are in the footer.
+    if (!/^\/(?:uz\/|en\/)?bilolalixan\/?$/.test(location.pathname)) {
+      [themeBtn, shareBtn].forEach((el) => el && el.classList.add('menu-moved'));
+      return;
+    }
+
     menu = document.createElement('div');
     menu.className = 'site-menu';
     menu.innerHTML =
