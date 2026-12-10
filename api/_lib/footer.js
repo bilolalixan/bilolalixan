@@ -20,6 +20,8 @@ const RU = {
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
 const CSS_LINK = '<link rel="stylesheet" href="/assets/footer.css">';
+// Studio layer for pages built on blog.css (services, blog, posts, booking).
+const STUDIO_LINK = '<link rel="stylesheet" href="/assets/studio.css">';
 
 const HTML = `<!-- FOOTER:START (generated from api/_lib/footer.js) -->
   <footer class="card site-foot" id="siteFooter">
@@ -84,7 +86,8 @@ function inject(html) {
   else if (/<p class="foot"[^>]*>[\s\S]*?<\/p>/.test(html)) out = html.replace(/<p class="foot"[^>]*>[\s\S]*?<\/p>/, () => HTML);
   else out = html.replace(/(\n<\/div>\s*\n(?:\s*<script|<script))/, (m, g) => '\n' + HTML + g);
   if (!out.includes(CSS_LINK)) out = out.replace('</head>', CSS_LINK + '\n</head>');
+  if (out.includes('/assets/blog.css') && !out.includes(STUDIO_LINK)) out = out.replace(CSS_LINK, CSS_LINK + '\n' + STUDIO_LINK);
   return out;
 }
 
-module.exports = { HTML, CSS_LINK, inject, SERVICES };
+module.exports = { HTML, CSS_LINK, STUDIO_LINK, inject, SERVICES };

@@ -94,6 +94,7 @@ ${THEME_SCRIPT}
 <script type="application/ld+json">${ldJson}</script>
 <link rel="stylesheet" href="/assets/blog.css">
 ${footer.CSS_LINK}
+${footer.STUDIO_LINK}
 ${METRIKA}</head>
 <body>
 ${METRIKA_NOSCRIPT}
