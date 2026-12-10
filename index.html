@@ -450,6 +450,126 @@ body {
   text-align: center; font-size: 11px; color: var(--ink3);
   padding: 10px 0 2px; letter-spacing: 0.02em;
 }
+
+/* ── HERO: full-bleed photo slider ──
+   A photo per slide with the title, link and short text on top. Text stays
+   white on both themes because it always sits on a dark photo. */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #0b0b0c; color: #fff; border-color: transparent;
+  padding: 18px 18px 16px; min-height: 520px;
+}
+.hx-media { position: absolute; inset: 0; z-index: -1; background: #16161a; }
+.hx-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.08);
+  transition: opacity 1.2s ease, transform 7s ease-out;
+}
+.hx-img.is-on { opacity: 1; transform: scale(1); }
+.hx-media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.78) 100%),
+    rgba(10,10,12,0.18);
+}
+.hero .hero-top { position: relative; z-index: 3; }
+[data-theme="light"] .hero .logo { filter: none; }
+.hero .icon-btn, .hero .pill {
+  background: rgba(255,255,255,0.12); color: #fff;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.hero .icon-btn:hover, .hero .pill:hover { background: rgba(255,255,255,0.22); }
+.hx-nav { display: none; }
+
+.hx-slides { position: relative; flex: 1; min-height: 0; }
+.hx-slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  padding-bottom: 6px; pointer-events: none;
+}
+.hx-slide.is-on { pointer-events: auto; }
+.hx-slide > * { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2,.8,.2,1); }
+.hx-slide.is-on > * { opacity: 1; transform: none; }
+.hx-slide.is-on > :nth-child(2) { transition-delay: 0.08s; }
+.hx-slide.is-on > :nth-child(3) { transition-delay: 0.16s; }
+.hx-slide.is-on > :nth-child(4) { transition-delay: 0.22s; }
+.hx-idx { font-size: 14px; letter-spacing: -0.01em; color: rgba(255,255,255,0.85); order: 0; }
+.hx-title { order: 1; }
+.hx-title h1, .hx-h { font-size: clamp(28px, 8.4vw, 36px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 300; }
+.hx-title b { display: block; font-weight: 700; }
+.hx-title span { display: block; color: rgba(255,255,255,0.88); }
+.hx-desc { order: 2; max-width: 34ch; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.82); }
+.hx-link {
+  order: 3; align-self: flex-start; margin-top: 4px;
+  color: #fff; font-size: 15px; font-weight: 600; text-decoration: underline;
+  text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+}
+.hx-link:hover { opacity: 0.8; }
+
+.hx-foot { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.hx-dots { display: flex; gap: 4px; }
+.hx-dots button { width: 28px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
+.hx-dots i { position: relative; display: block; width: 100%; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.3); overflow: hidden; }
+.hx-dots i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+.hx-dots [aria-selected="true"] i::after { animation: hxProgress var(--hx-dur, 6s) linear forwards; }
+.hero.is-paused .hx-dots [aria-selected="true"] i::after { animation-play-state: paused; }
+@keyframes hxProgress { to { transform: scaleX(1); } }
+.hx-scroll { font-size: 13px; color: rgba(255,255,255,0.85); text-decoration: none; }
+.hx-scroll:hover { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-img { transition: opacity 0.6s ease; transform: none; }
+  .hx-slide > * { transition: opacity 0.3s ease; transform: none; }
+}
+
+@media (min-width: 1024px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto; min-height: 0;
+  }
+  .hero {
+    grid-column: 1 / -1; grid-row: 1;
+    height: min(calc(100vh - 32px), 940px); height: min(calc(100dvh - 32px), 940px);
+    min-height: 600px; padding: 26px 30px 24px;
+  }
+  /* Three tracks shared by the top bar and the slides, like a print grid. */
+  .hero .hero-top, .hx-slide { display: grid; grid-template-columns: 24% minmax(0, 1fr) auto; column-gap: 24px; }
+  .hero .hero-top { align-items: start; }
+  .hx-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 2px; }
+  .hx-col { display: flex; flex-direction: column; gap: 3px; }
+  .hx-main { color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .hx-sub { font-size: 12px; color: rgba(255,255,255,0.7); }
+  .hx-sub a { color: inherit; text-decoration: none; }
+  .hx-main:hover, .hx-sub a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .hero .hx-blog { display: none; }
+
+  .hx-slide { grid-template-rows: 1fr auto 1fr; align-items: center; padding-bottom: 0; }
+  .hx-idx { grid-column: 1; grid-row: 2; font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -0.03em; color: #fff; }
+  .hx-title { grid-column: 2; grid-row: 2; }
+  .hx-title h1, .hx-h { font-size: clamp(30px, 2.6vw, 44px); line-height: 1.12; }
+  .hx-link { grid-column: 3; grid-row: 2; align-self: center; margin: 0; font-size: clamp(16px, 1.25vw, 20px); }
+  .hx-desc { grid-column: 2; grid-row: 3; align-self: end; max-width: 40ch; font-size: 15px; }
+
+  .hx-foot { margin-top: 18px; }
+  .hx-dots button { width: 34px; }
+  .hx-scroll { font-size: 15px; }
+
+  /* Founder and swipe cards sit side by side under the hero, same height. */
+  .founder { grid-column: 1; grid-row: 2; height: 84px; flex-direction: row; align-items: center; gap: 16px; padding: 0 12px 0 14px; }
+  .founder-top { display: contents; }
+  .founder-top img { width: 60px; height: 60px; order: 0; flex-shrink: 0; }
+  .founder-body > :not(.founder-stats) { min-width: 0; }
+  .founder-name { font-size: 18px; }
+  .founder-role { font-size: 12.5px; line-height: 1.35; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .founder-body { order: 1; flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 16px; }
+  .founder-stats { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; display: flex; gap: 6px; }
+  .founder-stats div { padding: 8px 12px; gap: 2px; }
+  .founder-stats div:nth-child(3) { display: none; }
+  .founder-stats b { font-size: 17px; }
+  .founder-stats span { font-size: 11.5px; }
+  .founder-go { order: 2; flex-shrink: 0; }
+  .swipe { grid-column: 2; grid-row: 2; }
+}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -471,12 +591,33 @@ body {
 <div class="wrap">
  <div class="screen">
 
-  <!-- HERO -->
-  <section class="card hero">
+  <!-- HERO: full-bleed photo slider (services) -->
+  <section class="card hero" id="hero" aria-roledescription="carousel">
+    <div class="hx-media" aria-hidden="true">
+      <img class="hx-img is-on" data-i="0" alt="" fetchpriority="high" sizes="100vw" src="https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
+      <img class="hx-img" data-i="1" alt="" loading="lazy" sizes="100vw" src="https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
+      <img class="hx-img" data-i="2" alt="" loading="lazy" sizes="100vw" src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
+      <img class="hx-img" data-i="3" alt="" loading="lazy" sizes="100vw" src="https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
+    </div>
+
     <div class="hero-top">
       <a href="/" aria-label="Apelsin"><img class="logo" src="/assets/apelsin-logo.png" alt="Apelsin"></a>
+      <nav class="hx-nav" aria-label="Навигация" data-i18n-aria="footNav">
+        <div class="hx-col">
+          <a class="hx-main" href="/services" data-i18n="services">Услуги</a>
+          <span class="hx-sub"><a href="/services/performance-marketing">Performance</a> / <a href="/services/reels-production">Reels</a> / <a href="/services/branding">Branding</a></span>
+        </div>
+        <div class="hx-col">
+          <a class="hx-main" href="/bilolalixan" data-i18n="navAgency">Агентство</a>
+          <span class="hx-sub"><a href="/bilolalixan" data-i18n="navFounder">Основатель</a> / <a href="/blog" data-i18n="blog">Блог</a></span>
+        </div>
+        <div class="hx-col">
+          <a class="hx-main" href="#siteFooter" data-i18n="footContacts">Контакты</a>
+          <span class="hx-sub"><a href="/booking" data-i18n="ctaBook">Консультация</a></span>
+        </div>
+      </nav>
       <div class="top-actions">
-        <a class="pill" href="/blog">
+        <a class="pill hx-blog" href="/blog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           <span data-i18n="blog">Блог</span>
         </a>
@@ -490,23 +631,49 @@ body {
       </div>
     </div>
 
-    <div class="hero-body">
-      <p class="eyebrow" data-i18n="eyebrow">Маркетинговое агентство</p>
-      <h1 class="greet" data-i18n-html="greet"><b>Привет</b> <img class="greet-avatar" src="/assets/bilolalixan.jpg" alt=""> здесь <b>идеи становятся результатом</b></h1>
-
-      <div class="chips">
-        <span class="chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          <b data-i18n="city">Ташкент</b>
-        </span>
-        <a class="chip chip-cta" href="/booking">
-          <span data-i18n="ctaBook">Консультация</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <a class="icon-btn" href="/bilolalixan" aria-label="Bilolalixan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-        </a>
+    <div class="hx-slides">
+      <div class="hx-slide is-on" data-i="0">
+        <p class="hx-idx">Apelsin_01/04</p>
+        <div class="hx-title">
+          <h1><b>Apelsin</b> <span data-i18n="heroSub">Маркетинговое агентство в Ташкенте</span></h1>
+        </div>
+        <a class="hx-link" href="/services" data-i18n="svcAll">Все услуги</a>
+        <p class="hx-desc" data-i18n="heroDesc">Стратегия, аналитика и маркетинг на основе цифр. Помогаем бизнесу расти системно и измеримо.</p>
       </div>
+      <div class="hx-slide" data-i="1" aria-hidden="true">
+        <p class="hx-idx">Apelsin_02/04</p>
+        <div class="hx-title">
+          <p class="hx-h"><b data-i18n="sn:performance-marketing">Performance Marketing</b> <span data-i18n="st:performance-marketing">Реклама с оплатой за результат</span></p>
+        </div>
+        <a class="hx-link" href="/services/performance-marketing" data-i18n="svcMore">Подробнее</a>
+        <p class="hx-desc" data-i18n="ss:performance-marketing">Считаем каждый сум: работаем на продажи и выручку, а не на показы.</p>
+      </div>
+      <div class="hx-slide" data-i="2" aria-hidden="true">
+        <p class="hx-idx">Apelsin_03/04</p>
+        <div class="hx-title">
+          <p class="hx-h"><b data-i18n="sn:reels-production">Reels Production</b> <span data-i18n="st:reels-production">Короткие видео</span></p>
+        </div>
+        <a class="hx-link" href="/services/reels-production" data-i18n="svcMore">Подробнее</a>
+        <p class="hx-desc" data-i18n="ss:reels-production">Reels, Shorts и TikTok, которые смотрят, сохраняют и которые продают.</p>
+      </div>
+      <div class="hx-slide" data-i="3" aria-hidden="true">
+        <p class="hx-idx">Apelsin_04/04</p>
+        <div class="hx-title">
+          <p class="hx-h"><b data-i18n="sn:web-development">Веб-разработка</b> <span data-i18n="st:web-development">Сайты и лендинги</span></p>
+        </div>
+        <a class="hx-link" href="/services/web-development" data-i18n="svcMore">Подробнее</a>
+        <p class="hx-desc" data-i18n="ss:web-development">Быстрые, красивые и продающие сайты, лендинги и интернет-магазины.</p>
+      </div>
+    </div>
+
+    <div class="hx-foot">
+      <div class="hx-dots" role="tablist">
+        <button type="button" role="tab" aria-selected="true" aria-label="1"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="2"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="3"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="4"><i></i></button>
+      </div>
+      <a class="hx-scroll" href="#services" data-i18n="heroScroll">(листайте вниз)</a>
     </div>
   </section>
 
@@ -678,6 +845,65 @@ body {
   <!-- FOOTER:END -->
 </div>
 
+<script>
+/* ── HERO SLIDER ── photos change every few seconds; dots, swipe and the
+   arrow keys switch them by hand. Pauses while hovered or off screen. */
+(function () {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  const imgs = hero.querySelectorAll('.hx-img');
+  const slides = hero.querySelectorAll('.hx-slide');
+  const dots = hero.querySelectorAll('.hx-dots button');
+  const N = slides.length, DUR = 6500;
+  hero.style.setProperty('--hx-dur', DUR + 'ms');
+  // If a photo fails to load, show the dark backdrop instead of a broken-image icon.
+  imgs.forEach((im) => { const hide = () => { im.style.visibility = 'hidden'; }; if (im.complete && !im.naturalWidth && im.currentSrc) hide(); im.addEventListener('error', hide); });
+  let cur = 0, timer = 0, left = DUR, started = 0, paused = false, visible = true;
+
+  function show(i) {
+    cur = (i + N) % N;
+    imgs.forEach((el, k) => el.classList.toggle('is-on', k === cur));
+    slides.forEach((el, k) => { el.classList.toggle('is-on', k === cur); el.setAttribute('aria-hidden', String(k !== cur)); });
+    dots.forEach((el, k) => {
+      el.setAttribute('aria-selected', String(k === cur));
+    });
+    // Load the next photo early so it is ready when its turn comes.
+    const next = imgs[(cur + 1) % N]; if (next) next.loading = 'eager';
+    left = DUR; schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || !visible) return;
+    started = Date.now();
+    timer = setTimeout(() => show(cur + 1), left);
+  }
+  function pause(p) {
+    if (p === paused) return;
+    paused = p; hero.classList.toggle('is-paused', p);
+    if (p) { clearTimeout(timer); left = Math.max(300, left - (Date.now() - started)); } else schedule();
+  }
+
+  dots.forEach((el, k) => el.addEventListener('click', () => show(k)));
+  hero.addEventListener('mouseenter', () => pause(true));
+  hero.addEventListener('mouseleave', () => pause(false));
+  hero.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+
+  // Horizontal swipe on touch screens (vertical scrolling stays untouched).
+  let x0 = null, y0 = 0;
+  hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; hero.classList.toggle('is-paused', !visible || paused); if (visible) schedule(); else clearTimeout(timer); }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) schedule(); else clearTimeout(timer); });
+  schedule();
+})();
+</script>
 <script>
 /* ── SWIPE LEFT → /bilolalixan ── */
 (function () {
