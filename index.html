@@ -463,10 +463,10 @@ body {
    first screen, with no frame or rounded corners. */
 html, body { overflow-x: clip; }
 .hero {
-  width: 100vw; margin: -12px calc(50% - 50vw) 0;
+  margin: 0 calc(-1 * var(--gut));
   height: 100vh; height: 100svh; min-height: 520px; flex: none;
   border: 0; border-radius: 0;
-  padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
+  padding: calc(16px + env(safe-area-inset-top)) var(--gut) 16px;
 }
 .hx-media { position: absolute; inset: 0; z-index: -1; background: #16161a; }
 .hx-img {
@@ -538,8 +538,8 @@ html, body { overflow-x: clip; }
   }
   .hero {
     grid-column: 1 / -1; grid-row: 1;
-    margin: -16px calc(50% - 50vw) 0; height: 100vh; height: 100dvh;
-    min-height: 600px; padding: 26px clamp(30px, 3vw, 56px) 26px;
+    margin: 0 calc(-1 * var(--gut)); height: 100vh; height: 100dvh;
+    min-height: 600px; padding: 26px var(--gut) 26px;
   }
   /* Three tracks shared by the top bar and the slides, like a print grid. */
   .hero .hero-top, .hx-slide { display: grid; grid-template-columns: 24% minmax(0, 1fr) auto; column-gap: 24px; }
@@ -563,21 +563,106 @@ html, body { overflow-x: clip; }
   .hx-dots button { width: 34px; }
   .hx-scroll { font-size: 15px; }
 
-  /* Founder and swipe cards sit side by side under the hero, same height. */
-  .founder { grid-column: 1; grid-row: 2; height: 84px; flex-direction: row; align-items: center; gap: 16px; padding: 0 12px 0 14px; }
-  .founder-top { display: contents; }
-  .founder-top img { width: 60px; height: 60px; order: 0; flex-shrink: 0; }
-  .founder-body > :not(.founder-stats) { min-width: 0; }
-  .founder-name { font-size: 18px; }
-  .founder-role { font-size: 12.5px; line-height: 1.35; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .founder-body { order: 1; flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 16px; }
-  .founder-stats { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; display: flex; gap: 6px; }
-  .founder-stats div { padding: 8px 12px; gap: 2px; }
-  .founder-stats div:nth-child(3) { display: none; }
-  .founder-stats b { font-size: 17px; }
-  .founder-stats span { font-size: 11.5px; }
-  .founder-go { order: 2; flex-shrink: 0; }
-  .swipe { grid-column: 2; grid-row: 2; }
+}
+
+/* ── SECTIONS below the hero: same studio grid ──
+   No card frames: full-width rows split by hairlines, an index label on the
+   left, a bold title with a light subtitle, an underlined link on the right. */
+:root { --gut: 18px; }
+body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
+.wrap { max-width: none; gap: 0; padding: 0 var(--gut); }
+.screen { min-height: 0; display: block; }
+
+.sec {
+  background: transparent; border: 0; border-radius: 0; animation: none;
+  border-top: 1px solid var(--line2);
+  padding: 40px 0 44px;
+}
+.sec:first-of-type { border-top: 0; }
+.sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.sec-idx { font-size: 15px; letter-spacing: -0.01em; color: var(--ink3); }
+.sec-title { font-size: 28px; line-height: 1.14; letter-spacing: -0.03em; font-weight: 400; color: var(--ink); }
+.sec-title b { display: block; font-weight: 600; }
+.sec-title span { display: block; color: var(--ink3); }
+.sec-link {
+  align-self: flex-start; font-size: 15px; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+  transition: opacity 0.15s;
+}
+.sec-link:hover { opacity: 0.65; }
+.sec-lead { font-size: 15px; line-height: 1.6; color: var(--ink2); max-width: 60ch; margin-bottom: 18px; }
+
+/* About: photo, big stats, swipe-to-contact. */
+.about-body { display: flex; flex-direction: column; gap: 24px; }
+.about-photo { display: block; width: 100%; max-width: 280px; aspect-ratio: 1; overflow: hidden; background: var(--card2); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter 0.4s ease, transform 0.6s ease; }
+.about-photo:hover img { filter: none; transform: scale(1.03); }
+.about-main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.about-stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line2); }
+.about-stats div { padding: 16px 12px 0 0; }
+.about-stats div + div { padding-left: 12px; border-left: 1px solid var(--line2); }
+.about-stats dt { font-size: clamp(30px, 8vw, 56px); font-weight: 300; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+.about-stats dd { margin: 8px 0 0; font-size: 13.5px; color: var(--ink2); }
+.about .swipe { width: 100%; max-width: 520px; animation: none; }
+
+/* Services: numbered rows. */
+.svcs { counter-reset: svc; }
+.svc-list { display: flex; flex-direction: column; border-top: 1px solid var(--line2); }
+.svc-item {
+  counter-increment: svc; position: relative;
+  padding: 20px 0; gap: 14px; align-items: flex-start;
+  border-top: 0 !important; border-bottom: 1px solid var(--line2);
+}
+.svc-item::before { content: counter(svc, decimal-leading-zero); font-size: 13px; color: var(--ink3); padding-top: 4px; min-width: 22px; }
+.svc-item-name { font-size: 20px; font-weight: 500; letter-spacing: -0.025em; transition: transform 0.25s ease; }
+.svc-item:hover .svc-item-name { transform: translateX(6px); }
+.svc-item .go { border-radius: 0; border: 0; width: 28px; height: 28px; }
+.svc-item:hover .go { background: none; color: var(--ink); transform: rotate(-45deg); }
+
+/* Blog: the card stack, squared off. */
+.blog-body { max-width: 640px; }
+.blogs .s-card { border-radius: 4px; background: var(--bg); border: 1px solid var(--line2); }
+.blogs .s-card[data-pos="0"] { box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+
+/* Footer on the home page: no frame either. */
+.wrap > .site-foot {
+  background: transparent; border: 0; border-radius: 0; animation: none;
+  border-top: 1px solid var(--line2); padding: 48px 0 24px;
+}
+
+@media (min-width: 1024px) {
+  :root { --gut: clamp(30px, 3vw, 56px); }
+  body { padding: 0; }
+  .wrap { max-width: none; gap: 0; }
+  .sec { padding: 80px 0 96px; }
+  .sec-head { display: grid; grid-template-columns: 24% minmax(0, 1fr) auto; column-gap: 24px; align-items: start; margin-bottom: 48px; }
+  .sec-idx { font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -0.03em; color: var(--ink); }
+  .sec-title { font-size: clamp(30px, 2.6vw, 44px); line-height: 1.12; }
+  .sec-link { align-self: start; margin-top: 6px; font-size: clamp(16px, 1.25vw, 20px); }
+  .sec-lead, .sec-body, .svc-list { margin-left: calc(24% + 24px); }
+  .sec-lead { font-size: 17px; margin-bottom: 32px; }
+
+  .about-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .about .sec-body { margin-left: 0; display: grid; grid-template-columns: 24% minmax(0, 1fr); column-gap: 24px; }
+  .about-photo { max-width: none; }
+  .about-main { justify-content: space-between; }
+  .about-stats dt { font-size: clamp(48px, 5vw, 88px); }
+  .about-stats dd { font-size: 15px; }
+
+  .svc-list { display: flex; grid-template-columns: none; }
+  .svc-item { padding: 26px 0; gap: 24px; }
+  .svc-item:nth-child(-n+2) { border-top: 0; }
+  .svc-item-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+  .svc-item-name { font-size: clamp(22px, 1.9vw, 30px); }
+  .svc-item-desc { margin-top: 0; font-size: 15px; }
+  .svc-item::before { font-size: 15px; padding-top: 6px; min-width: 32px; }
+
+  .blogs .stack, .blogs .stack-nav { margin-left: 0; margin-right: 0; }
+
+  .wrap > .site-foot { padding: 72px 0 28px; }
+  .wrap > .site-foot .sf-in { grid-template-columns: 24% repeat(4, minmax(0, 1fr)); column-gap: 24px; }
+  .wrap > .site-foot .sf-brand { grid-column: auto; }
+  .wrap > .site-foot .sf-bottom { grid-column: 1 / -1; }
 }
 </style>
 <!-- Yandex.Metrika counter -->
@@ -682,55 +767,53 @@ html, body { overflow-x: clip; }
         <button type="button" role="tab" aria-selected="false" aria-label="3"><i></i></button>
         <button type="button" role="tab" aria-selected="false" aria-label="4"><i></i></button>
       </div>
-      <a class="hx-scroll" href="#services" data-i18n="heroScroll">(листайте вниз)</a>
+      <a class="hx-scroll" href="#about" data-i18n="heroScroll">(листайте вниз)</a>
     </div>
   </section>
 
-  <!-- FOUNDER (desktop only: fills the right column next to the hero) -->
-  <a class="card founder" href="/bilolalixan">
-    <div class="founder-top">
-      <img src="/assets/bilolalixan.jpg" alt="Bilol alixan" width="96" height="96">
-      <span class="founder-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-    </div>
-    <div class="founder-body">
-      <p class="founder-name">Bilol alixan</p>
-      <p class="founder-role" data-i18n="hfRole">Основатель Apelsin, CEO Odex Asia и The Hub</p>
-      <div class="founder-stats">
-        <div><b>400+</b><span data-i18n="hfBrands">брендов</span></div>
-        <div><b>2021</b><span data-i18n="hfSince">год старта</span></div>
-        <div><b>3</b><span data-i18n="hfCos">компании</span></div>
-      </div>
-    </div>
-  </a>
-
-  <!-- SWIPE TO CONTACT -->
-  <!--noindex-->
-  <div class="card swipe" id="swipe" data-nosnippet="" role="link" tabindex="0" data-i18n-aria="swipeAria" aria-label="Связаться с Bilolalixan: проведите влево или нажмите Enter">
-    <div class="swipe-label">
-      <p class="swipe-text"><span data-i18n="swipeTitle">Связаться с Bilolalixan</span><br><span class="sub" data-i18n="swipeHint">проведите влево</span></p>
-      <div class="swipe-hint">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-      </div>
-    </div>
-    <div class="swipe-fill" id="swipeFill"><span class="fill-text" id="fillText" data-i18n="keepGoing">Продолжайте</span></div>
-    <div class="knob" id="knob"><img src="/assets/bilolalixan.jpg" alt="Bilol alixan"></div>
-  </div>
-  <!--/noindex-->
 
  </div>
 
-  <!-- SERVICES -->
-  <section class="card svcs" id="services">
-    <div class="blogs-head">
-      <div>
-        <p class="eyebrow" data-i18n="svcHomeEyebrow">Что мы делаем</p>
-        <h2 class="blogs-title" data-i18n="svcHomeTitle">Наши услуги</h2>
-      </div>
-      <a class="pill" href="/services"><span data-i18n="allPosts">Все</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-      </a>
+  <!-- ABOUT: founder -->
+  <section class="sec about" id="about">
+    <div class="sec-head">
+      <p class="sec-idx"><span data-i18n="navFounder">Основатель</span>_01</p>
+      <h2 class="sec-title"><b>Bilol alixan</b> <span data-i18n="hfRole">Основатель Apelsin, CEO Odex Asia и The Hub</span></h2>
+      <a class="sec-link" href="/bilolalixan" data-i18n="secProfile">Профиль</a>
     </div>
-    <p class="svcs-lead" data-i18n="svcHomeLead">Apelsin — performance-маркетинговое агентство в Ташкенте. Связываем рекламу, сайт и бренд в одну систему и приносим бизнесу стабильный поток заявок и продаж.</p>
+    <div class="sec-body about-body">
+      <a class="about-photo" href="/bilolalixan" aria-label="Bilol alixan"><img src="/assets/bilolalixan.jpg" alt="Bilol alixan" width="600" height="600" loading="lazy"></a>
+      <div class="about-main">
+        <dl class="about-stats">
+          <div><dt>400+</dt><dd data-i18n="hfBrands">брендов</dd></div>
+          <div><dt>2021</dt><dd data-i18n="hfSince">год старта</dd></div>
+          <div><dt>3</dt><dd data-i18n="hfCos">компании</dd></div>
+        </dl>
+        <!-- SWIPE TO CONTACT -->
+        <!--noindex-->
+        <div class="card swipe" id="swipe" data-nosnippet="" role="link" tabindex="0" data-i18n-aria="swipeAria" aria-label="Связаться с Bilolalixan: проведите влево или нажмите Enter">
+          <div class="swipe-label">
+            <p class="swipe-text"><span data-i18n="swipeTitle">Связаться с Bilolalixan</span><br><span class="sub" data-i18n="swipeHint">проведите влево</span></p>
+            <div class="swipe-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </div>
+          </div>
+          <div class="swipe-fill" id="swipeFill"><span class="fill-text" id="fillText" data-i18n="keepGoing">Продолжайте</span></div>
+          <div class="knob" id="knob"><img src="/assets/bilolalixan.jpg" alt="Bilol alixan"></div>
+        </div>
+        <!--/noindex-->
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec svcs" id="services">
+    <div class="sec-head">
+      <p class="sec-idx"><span data-i18n="services">Услуги</span>_02</p>
+      <h2 class="sec-title"><b data-i18n="svcHomeTitle">Наши услуги</b> <span data-i18n="svcHomeEyebrow">Что мы делаем</span></h2>
+      <a class="sec-link" href="/services" data-i18n="svcAll">Все услуги</a>
+    </div>
+    <p class="sec-lead" data-i18n="svcHomeLead">Apelsin — performance-маркетинговое агентство в Ташкенте. Связываем рекламу, сайт и бренд в одну систему и приносим бизнесу стабильный поток заявок и продаж.</p>
     <nav class="svc-list">
       <a class="svc-item" href="/services/performance-marketing">
         <span class="svc-item-text"><span class="svc-item-name" data-i18n="sn:performance-marketing">Performance Marketing</span><p class="svc-item-desc" data-i18n="ss:performance-marketing">Считаем каждый сум: работаем на продажи и выручку, а не на показы.</p></span>
@@ -769,16 +852,13 @@ html, body { overflow-x: clip; }
 
   <!-- LATEST POSTS (filled from /blog; hidden if there are none) -->
   <!--noindex-->
-  <section class="card blogs" id="blogs" data-nosnippet="" hidden="">
-    <div class="blogs-head">
-      <div>
-        <p class="eyebrow" data-i18n="blogEyebrow">Блог Apelsin</p>
-        <h2 class="blogs-title" data-i18n="latestPosts">Последние статьи</h2>
-      </div>
-      <a class="pill" href="/blog"><span data-i18n="allPosts">Все</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-      </a>
+  <section class="sec blogs" id="blogs" data-nosnippet="" hidden="">
+    <div class="sec-head">
+      <p class="sec-idx"><span data-i18n="blog">Блог</span>_03</p>
+      <h2 class="sec-title"><b data-i18n="latestPosts">Последние статьи</b> <span data-i18n="blogEyebrow">Блог Apelsin</span></h2>
+      <a class="sec-link" href="/blog" data-i18n="allPosts">Все</a>
     </div>
+    <div class="sec-body blog-body">
     <div class="stack" id="stack"></div>
     <div class="stack-nav">
       <button class="icon-btn" id="stackPrev" type="button" data-i18n-aria="prevPost" aria-label="Предыдущая статья">
@@ -788,6 +868,7 @@ html, body { overflow-x: clip; }
       <button class="icon-btn" id="stackNext" type="button" data-i18n-aria="nextPost" aria-label="Следующая статья">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </button>
+    </div>
     </div>
   </section>
   <!--/noindex-->
