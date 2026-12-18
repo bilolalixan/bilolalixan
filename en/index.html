@@ -468,19 +468,13 @@ html, body { overflow-x: clip; }
   border: 0; border-radius: 0;
   padding: calc(16px + env(safe-area-inset-top)) var(--gut) 16px;
 }
-.hx-media { position: absolute; inset: 0; z-index: -1; background: #16161a; }
+.hx-media { position: absolute; inset: 0; z-index: -1; background: #0b0b0c; }
 .hx-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; transform: scale(1.08);
   transition: opacity 1.2s ease, transform 7s ease-out;
 }
 .hx-img.is-on { opacity: 1; transform: scale(1); }
-.hx-media::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.78) 100%),
-    rgba(10,10,12,0.18);
-}
 .hero .hero-top { position: relative; z-index: 3; }
 [data-theme="light"] .hero .logo { filter: none; }
 .hero .icon-btn, .hero .pill {
@@ -660,10 +654,6 @@ body { padding: 0 0 env(safe-area-inset-bottom); display: block; }
   <!-- HERO: full-bleed photo slider (services) -->
   <section class="card hero" id="hero" aria-roledescription="carousel">
     <div class="hx-media" aria-hidden="true">
-      <img class="hx-img is-on" data-i="0" alt="" fetchpriority="high" sizes="100vw" src="https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1646916777029-973d54bcbccc?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
-      <img class="hx-img" data-i="1" alt="" loading="lazy" sizes="100vw" src="https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1735469157670-1212e570eadc?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
-      <img class="hx-img" data-i="2" alt="" loading="lazy" sizes="100vw" src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
-      <img class="hx-img" data-i="3" alt="" loading="lazy" sizes="100vw" src="https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=1280" srcset="https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=1280 1280w, https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?auto=format&amp;fit=crop&amp;q=70&amp;w=1920 1920w">
     </div>
 
     <div class="hero-top">
