@@ -93,7 +93,18 @@ const PAGES = [
     uz: ['Marketing xizmatlari Toshkentda — Апельсин', "Апельсин xizmatlari: performance marketing, target reklama (lead generation), Google Ads, sayt yaratish, influencer marketing, Reels, logo va branding. Toshkent."],
     en: ['Marketing services in Tashkent — Апельсин', 'Апельсин services: performance marketing, targeted ads (lead generation), Google Ads, web development, influencer marketing, Reels, logo design and branding. Tashkent.'],
   } },
-  ...SVC.map((slug) => ({ path: '/services/' + slug, file: `services/${slug}.html`, svc: slug })),
+  ...SVC.map((slug) => ({ path: '/services/' + slug, file: `services/${slug}.html`, svc: slug })),  // Ad landing page
+  { path: '/services/website-development', file: 'services/website-development.html', meta: {
+    ru: ["Разработка сайтов для бизнеса в Ташкенте — Апельсин", "Сайт, который работает на бизнес: стратегия, UX/UI-дизайн, разработка, мобильная версия, техническое SEO и аналитика. Апельсин, Ташкент — обсудим ваш проект."],
+    uz: ["Biznes uchun sayt yaratish Toshkentda — Апельсин", "Biznes uchun ishlaydigan sayt: strategiya, UX/UI dizayn, dasturlash, mobil versiya, texnik SEO va analitika. Апельсин, Toshkent — loyihangizni muhokama qilamiz."],
+    en: ["Website development for business in Tashkent — Апельсин", "A website that works for your business: strategy, UX/UI design, development, mobile version, technical SEO and analytics. Апельсин, Tashkent — let’s discuss your project."],
+  } },
+  // Ad landing page
+  { path: '/services/targeting', file: 'services/targeting.html', meta: {
+    ru: ["Таргетированная реклама для бизнеса в Ташкенте — Апельсин", "Таргетинг и платная реклама: исследование аудитории, стратегия, креативы, тесты и аналитика. Instagram, Facebook, Telegram Ads и Google Ads. Апельсин, Ташкент."],
+    uz: ["Biznes uchun target reklama Toshkentda — Апельсин", "Targeting va pullik reklama: auditoriya tahlili, strategiya, kreativlar, testlar va analitika. Instagram, Facebook, Telegram Ads va Google Ads. Апельсин, Toshkent."],
+    en: ["Targeted advertising for business in Tashkent — Апельсин", "Targeting and paid ads: audience research, strategy, creatives, tests and analytics. Instagram, Facebook, Telegram Ads and Google Ads. Апельсин, Tashkent."],
+  } },
 ];
 
 const langPath = (p, l) => (l === DEFAULT ? p : '/' + l + (p === '/' ? '' : p));

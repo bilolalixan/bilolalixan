@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uz"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<script>
+/* Apply the saved (or system) theme before first paint. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (_) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = t === 'light' ? '#eeeef0' : '#0b0b0c';
+})();
+</script>
+<title>Biznes uchun sayt yaratish Toshkentda — Апельсин</title>
+<meta name="description" content="Biznes uchun ishlaydigan sayt: strategiya, UX/UI dizayn, dasturlash, mobil versiya, texnik SEO va analitika. Апельсин, Toshkent — loyihangizni muhokama qilamiz.">
+<link rel="canonical" href="https://www.apelsin.asia/uz/services/website-development">
+<link rel="alternate" hreflang="ru" href="https://www.apelsin.asia/services/website-development">
+<link rel="alternate" hreflang="uz" href="https://www.apelsin.asia/uz/services/website-development">
+<link rel="alternate" hreflang="en" href="https://www.apelsin.asia/en/services/website-development">
+<link rel="alternate" hreflang="x-default" href="https://www.apelsin.asia/services/website-development">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Апельсин">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Biznes uchun sayt yaratish Toshkentda — Апельсин">
+<meta property="og:description" content="Biznes uchun ishlaydigan sayt: strategiya, UX/UI dizayn, dasturlash, mobil versiya, texnik SEO va analitika. Апельсин, Toshkent — loyihangizni muhokama qilamiz.">
+<meta property="og:url" content="https://www.apelsin.asia/uz/services/website-development">
+<meta property="og:image" content="https://www.apelsin.asia/assets/og-apelsin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.apelsin.asia/assets/og-apelsin.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Website development","serviceType":"Web development","description":"Biznes uchun ishlaydigan sayt: strategiya, UX/UI dizayn, dasturlash, mobil versiya, texnik SEO va analitika. Апельсин, Toshkent — loyihangizni muhokama qilamiz.","url":"https://www.apelsin.asia/services/website-development","provider":{"@type":"Organization","name":"Apelsin","url":"https://www.apelsin.asia","logo":"https://www.apelsin.asia/assets/icon-512.png"},"areaServed":{"@type":"Country","name":"Uzbekistan"}}</script>
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/services.css">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113189110', 'ym');
+
+    ym(113189110, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+<link rel="stylesheet" href="/assets/footer.css">
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/sales.css">
+</head>
+<body data-landing="website-development">
+<noscript><div><img src="https://mc.yandex.ru/watch/113189110" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="card hero">
+    <div class="top">
+      <div class="top-left">
+        <a class="icon-btn" href="/uz/services" aria-label="Barcha xizmatlar" data-i18n-aria="svcAll">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </a>
+        <a href="/uz" aria-label="Апельсин"><img class="logo" src="/assets/apelsin-logo.png" alt="Апельсин"></a>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle="" aria-label="Yorug' / qorong'i rejim">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <button class="icon-btn" id="shareBtn" type="button" aria-label="Ulashish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-body svc-hero">
+      <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+      <p class="eyebrow" data-i18n="lpEyebrow">Sayt yaratish</p>
+      <h1 class="h1" data-i18n-html="h1">Biznesingiz uchun ishlaydigan <b>sayt</b> yaratamiz</h1>
+      <p class="svc-lead" data-i18n="lead">Sayt — mijoz sizni qidirganda birinchi ko'radigan narsa. Biz strategiya, dizayn va texnik tomonini birga o'ylab chiqamiz: mijoz sizni tez tushunsin, ishonsin va bemalol murojaat qoldira olsin.</p>
+      <div class="chips">
+        <a class="chip chip-cta" href="/uz/booking?service=website-development" data-place="hero">
+          <span data-i18n="ctaH">Loyihani muhokama qilish</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a class="chip" href="#case"><span data-i18n="cta2">Ishimizdan namuna</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec" id="pains">
+    <div class="sec-head">
+      <p class="sec-idx"><i>01</i> <span data-i18n="secPain">Muammo</span></p>
+      <h2 class="sec-title"><b data-i18n="svPainT">Tanishmi?</b> <span data-i18n="painSub">Sayt mijozlarni qayerda yo'qotadi</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="rows">
+        <li><span><b data-i18n="x1t">Saytingiz yo'q</b></span><p data-i18n="x1d">Mijoz sizni internetda qidiradi-yu, faqat Instagram sahifangizni topadi. Jiddiy qaror uchun bu ko'pincha yetmaydi.</p></li>
+        <li><span><b data-i18n="x2t">Sayt eskirib qolgan</b></span><p data-i18n="x2d">U bir necha yil oldin qilingan va bugun biznesingiz qanday ishlayotganini ko'rsatmaydi.</p></li>
+        <li><span><b data-i18n="x3t">Odamlar kiradi, lekin yozmaydi</b></span><p data-i18n="x3d">Nima taklif qilinayotgani tushunarsiz, bog'lanish tugmasi ko'rinmaydi — odam sahifani yopib chiqib ketadi.</p></li>
+        <li><span><b data-i18n="x4t">Telefonda ochish noqulay</b></span><p data-i18n="x4d">Mijozlarning ko'pi telefondan kiradi, saytda esa hammasi mayda, siljib ketadi va qiyin o'qiladi.</p></li>
+        <li><span><b data-i18n="x5t">Sekin ochiladi</b></span><p data-i18n="x5d">Sahifa ochilguncha odamning sabri tugaydi va u qidiruvga qaytib ketadi.</p></li>
+        <li><span><b data-i18n="x6t">Xizmatlaringiz tushunarsiz</b></span><p data-i18n="x6d">Saytdan nima qilishingiz, kimga mos kelishingiz va nega aynan sizni tanlash kerakligi bilinmaydi.</p></li>
+        <li><span><b data-i18n="x7t">Sayt biznesingizdan pastroq ko'rinadi</b></span><p data-i18n="x7d">Aslida yaxshi ishlaysiz, lekin sayt buni ko'rsatmaydi va mijoz ikkilanib qoladi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="solution">
+    <div class="sec-head">
+      <p class="sec-idx"><i>02</i> <span data-i18n="secSol">Yechim</span></p>
+      <h2 class="sec-title"><b data-i18n="svSolT">Nima qilamiz</b> <span data-i18n="solSub">Saytni qanday qilamiz</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="rows">
+        <li><span><b data-i18n="i1t">Avval biznesingizni o'rganamiz</b></span><p data-i18n="i1d">Dizayndan oldin maqsadlaringiz, mijozlaringiz va raqobatchilaringizni tushunib olamiz.</p></li>
+        <li><span><b data-i18n="i2t">Saytning vazifasini aniqlaymiz</b></span><p data-i18n="i2d">Ariza yig'ishmi, onlayn sotishmi yoki kompaniyani tanishtirishmi — buni boshidanoq hal qilamiz.</p></li>
+        <li><span><b data-i18n="i3t">UX/UI dizayn</b></span><p data-i18n="i3d">Ko'rishga yoqimli, ishlatishga qulay va brendingizga mos dizayn.</p></li>
+        <li><span><b data-i18n="i4t">Tuzilma va matnlar</b></span><p data-i18n="i4d">Ma'lumotni mijoz javobni tez topadigan va keyin nima qilishni tushunadigan qilib joylashtiramiz.</p></li>
+        <li><span><b data-i18n="i5t">Dasturlash</b></span><p data-i18n="i5d">Saytni yozamiz va turli qurilmalarda sinab ko'ramiz.</p></li>
+        <li><span><b data-i18n="i6t">Telefonga moslashtirish</b></span><p data-i18n="i6d">Sayt telefonda ham kompyuterdagidek qulay ishlaydi.</p></li>
+        <li><span><b data-i18n="i7t">Texnik SEO</b></span><p data-i18n="i7d">Sayt tez ochiladi va Google uni to'g'ri tushunishi uchun texnik jihatdan tayyorlanadi.</p></li>
+        <li><span><b data-i18n="i8t">Analitika va ulanishlar</b></span><p data-i18n="i8d">Google Analytics va reklama piksellarini ulaymiz, arizalar esa Telegram yoki CRM'ga tushadi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="types">
+    <div class="sec-head">
+      <p class="sec-idx"><i>03</i> <span data-i18n="secTypes">Formatlar</span></p>
+      <h2 class="sec-title"><b data-i18n="typesT">Qanday saytlar qilamiz</b> <span data-i18n="typesS">Formatni vazifangizga qarab tanlaymiz</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="rows">
+        <li><span><b data-i18n="t1t">Landing</b></span><p data-i18n="t1d">Bitta mahsulot yoki xizmat uchun bitta sahifa. Reklamadan kelganlarni arizaga aylantirish uchun qulay format.</p></li>
+        <li><span><b data-i18n="t2t">Korporativ sayt</b></span><p data-i18n="t2d">Kompaniya, xizmatlar va portfolio haqida bir necha sahifa. Mijoz siz haqingizda bilishi kerak bo'lgan hamma narsa bir joyda.</p></li>
+        <li><span><b data-i18n="t3t">Internet-do'kon</b></span><p data-i18n="t3d">Katalog, savat, Payme va Click orqali to'lov, yetkazib berish. Mijoz istalgan vaqtda xarid qila oladi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="value">
+    <div class="sec-head">
+      <p class="sec-idx"><i>04</i> <span data-i18n="secVal">Foyda</span></p>
+      <h2 class="sec-title"><b data-i18n="valT">Yaxshi sayt biznesga nima beradi</b> <span data-i18n="valS">Sayt o'z ishini qilsa, nimalar o'zgaradi</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="rows">
+        <li><span><b data-i18n="v1t">Biznesingiz munosib ko'rinadi</b></span><p data-i18n="v1d">Sayt kompaniyangizni aslida qanday bo'lsa, shunday professional ko'rsatadi.</p></li>
+        <li><span><b data-i18n="v2t">Mijozga sizga ishonish osonroq</b></span><p data-i18n="v2d">Hammasi tushunarli va puxta bo'lsa, ko'p savollar qo'ng'iroqqacha yechiladi.</p></li>
+        <li><span><b data-i18n="v3t">Hamma ma'lumot bir joyda</b></span><p data-i18n="v3d">Xizmatlar, shartlar va kontaktlar — mijoz qayta-qayta so'rab o'tirmaydi.</p></li>
+        <li><span><b data-i18n="v4t">Arizalar yo'qolmaydi</b></span><p data-i18n="v4d">Forma yoki messenjer tugmasidan kelgan ariza darhol Telegram yoki CRM'ingizga tushadi.</p></li>
+        <li><span><b data-i18n="v5t">Reklama uchun tayyor joy</b></span><p data-i18n="v5d">Reklamani olib boradigan sahifa bor, har bir ariza qayerdan kelgani esa analitikada ko'rinadi.</p></li>
+        <li><span><b data-i18n="v6t">Mijozga qulay</b></span><p data-i18n="v6d">Keraklisini telefonda ham, kompyuterda ham oson topadi.</p></li>
+        <li><span><b data-i18n="v7t">Ishning bir qismi onlaynga o'tadi</b></span><p data-i18n="v7d">Kerak bo'lsa, yozilish, arizalar va to'lovni saytga o'tkazamiz.</p></li>
+      </ol>
+      <p class="sv-trust" data-i18n="valNote">Sayt sotuvga qanchalik yordam berishi mahsulot, reklama va arizalarga qanchalik tez javob berishingizga ham bog'liq.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="sec-head">
+      <p class="sec-idx"><i>05</i> <span data-i18n="secHow">Qanday ishlaymiz</span></p>
+      <h2 class="sec-title"><b data-i18n="svcProcess">Qanday ishlaymiz</b> <span data-i18n="lpHowS">Brifdan ishga tushirishgacha 7 qadam</span></h2>
+      <a class="sec-link" href="/uz/booking?service=website-development" data-i18n="cta" data-place="process">Loyihani muhokama qilish</a>
+    </div>
+    <div class="sec-body">
+      <ol class="steps">
+        <li><b data-i18n="p1t">Brif</b><p data-i18n="p1d">Biznesingiz bilan tanishamiz, sayt maqsadi va auditoriyasini kelishib olamiz.</p></li>
+        <li><b data-i18n="p2t">Tahlil va strategiya</b><p data-i18n="p2d">Raqobatchilarni ko'rib chiqamiz va mijozning saytdagi arizagacha yo'lini rejalaymiz.</p></li>
+        <li><b data-i18n="p3t">Tuzilma va prototip</b><p data-i18n="p3d">Sahifalar sxemasini tuzamiz, siz prototipni tasdiqlaysiz.</p></li>
+        <li><b data-i18n="p4t">Dizayn</b><p data-i18n="p4d">Brendingiz uslubida dizayn tayyorlaymiz, siz uni tasdiqlaysiz.</p></li>
+        <li><b data-i18n="p5t">Dasturlash</b><p data-i18n="p5d">Saytni yozamiz va ariza formalarini ulaymiz.</p></li>
+        <li><b data-i18n="p6t">Tekshiruv</b><p data-i18n="p6d">Saytni barcha qurilmalarda, tezligini va formalar ishini tekshiramiz.</p></li>
+        <li><b data-i18n="p7t">Ishga tushirish</b><p data-i18n="p7d">Domen, hosting va analitikani ulaymiz — sayt ishlay boshlaydi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="case">
+    <div class="sec-head">
+      <p class="sec-idx"><i>06</i> <span data-i18n="secProj">Loyiha</span></p>
+      <h2 class="sec-title"><b>Silver Rain</b> <span data-i18n="caseSub">Telegram orqali yozilish tugmasi bor sayt</span></h2>
+      <a class="sec-link" href="/blog/keys-silver-rain-health-center-2-oyda-murojaatla" data-i18n="caseRead">Keysni o'qish</a>
+    </div>
+    <div class="sec-body">
+      <dl class="stats">
+        <div><dt data-i18n="pc1v">52</dt><dd data-i18n="pc1l">2,5 oyda sayt tugmasidan kelgan yangi murojaat</dd></div>
+        <div><dt data-i18n="pc2v">2500</dt><dd data-i18n="pc2l">loyihaning barcha kanallaridan oylik murojaat, avval 400–500 ta edi</dd></div>
+      </dl>
+      <p class="case-text" data-i18n="caseText">Toshkentdagi premium wellness-dam olish maskani. Saytni ishga tushirdik va mijozga yozilish oson bo'lishi uchun Telegram orqali yozilish tugmasini qo'shdik. Sayt Google Ads, blogerlar va eski mijozlarni qaytarish bilan birga ishlaydi.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="why">
+    <div class="sec-head">
+      <p class="sec-idx"><i>07</i> <span data-i18n="secWhy">Nega biz</span></p>
+      <h2 class="sec-title"><b data-i18n="whyT">Nega Апельсин</b> <span data-i18n="whyS">Sayt marketingingizning bir qismi bo'ladi</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="rows">
+        <li><span><b data-i18n="w1t">Biz marketologlarmiz</b></span><p data-i18n="w1d">Saytni faqat chiroyli qilmaymiz: reklama, arizalar va sotuvni ham o'ylaymiz.</p></li>
+        <li><span><b data-i18n="w2t">Bitta jamoa</b></span><p data-i18n="w2d">Strategiya, dizayn, dasturlash va reklama bitta jamoada — turli ijrochilar orasida yugurishingiz shart emas.</p></li>
+        <li><span><b data-i18n="w3t">Raqamlar ko'rinib turadi</b></span><p data-i18n="w3d">Analitikani ulaymiz va arizalar qayerdan kelayotganini ko'rib turasiz.</p></li>
+        <li><span><b data-i18n="w4t">Sotuv bilan bog'langan</b></span><p data-i18n="w4d">Arizalar to'g'ridan-to'g'ri sotuv bo'limingizga — Telegram yoki CRM'ga boradi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sec-head">
+      <p class="sec-idx"><i>08</i> <span data-i18n="secFaq">Savollar</span></p>
+      <h2 class="sec-title"><b data-i18n="faqT">Ko'p beriladigan savollar</b> <span data-i18n="faqS">Asosiysi qisqacha</span></h2>
+    </div>
+    <div class="sec-body faq">
+        <details><summary data-i18n="f1q">Ish nimadan boshlanadi?</summary><div class="ans" data-i18n="f1a">Ariza qoldirasiz, biz bog'lanib brif o'tkazamiz: biznesingiz, maqsadlaringiz va saytdan nima kutayotganingizni gaplashamiz. Keyin tuzilma va ish rejasini taklif qilamiz.</div></details>
+        <details><summary data-i18n="f2q">Sayt qancha turadi?</summary><div class="ans" data-i18n="f2a">Narx sayt turi, sahifalar soni, funksiyalar va ulanishlarga qarab hisoblanadi. Aniq narxni brifdan keyin aytamiz.</div></details>
+        <details><summary data-i18n="f3q">Qancha vaqtda tayyor bo'ladi?</summary><div class="ans" data-i18n="f3a">Hajmga bog'liq: landing internet-do'kondan tezroq tayyor bo'ladi. Aniq muddatni brifdan keyin aytamiz.</div></details>
+        <details><summary data-i18n="f4q">Sayt telefonda qulay bo'ladimi?</summary><div class="ans" data-i18n="f4a">Ha. Telefon versiyasi har bir loyihada bor va saytni turli qurilmalarda tekshiramiz.</div></details>
+        <details><summary data-i18n="f5q">Hozirgi saytimizni yangilasa bo'ladimi?</summary><div class="ans" data-i18n="f5a">Konsultatsiyada hozirgi saytingiz va vazifalaringizni ko'rib chiqamiz, keyin qanday qilish yaxshiroq ekanini birga hal qilamiz.</div></details>
+        <details><summary data-i18n="f6q">CRM yoki boshqa tizimlarni ulasa bo'ladimi?</summary><div class="ans" data-i18n="f6a">Ha, arizalar Telegram yoki CRM'ga tushishi mumkin. Aynan nimani ulash kerakligini brifda kelishamiz.</div></details>
+        <details><summary data-i18n="f7q">Ishga tushgandan keyin ham yordam berasizmi?</summary><div class="ans" data-i18n="f7a">Ishga tushirishdan keyingi yordam shartlarini brifda, har bir loyiha uchun alohida kelishamiz.</div></details>
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION -->
+  <section class="cta-band" id="contact">
+    <p class="sec-idx"><i>09</i> <span data-i18n="cta">Loyihani muhokama qilish</span></p>
+    <h2 data-i18n="lpCtaT">Biznesingiz uchun yangi raqamli imkoniyatlarni yarating</h2>
+    <p class="cta-d" data-i18n="lpCtaD">Loyihangiz haqida aytib bering — maqsadlaringizni va saytingiz qanday bo'lishi kerakligini birga gaplashamiz.</p>
+    <div class="cta-acts">
+      <a class="cta-btn" href="/uz/booking?service=website-development" data-place="final"><span data-i18n="cta">Loyihani muhokama qilish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+      <span class="cta-alt"><a href="https://t.me/bilolalixans" target="_blank" rel="noopener" data-i18n="ctaTg">Yoki Telegram'da yozing</a><a href="tel:+998338308000">+998 33 830 80 00</a></span>
+    </div>
+  </section>
+
+  <!-- OTHER SERVICES -->
+  <section class="sec" id="other">
+    <div class="sec-head">
+      <p class="sec-idx"><i>10</i> <span data-i18n="services">Xizmatlar</span></p>
+      <h2 class="sec-title"><b data-i18n="svcOther">Boshqa xizmatlar</b></h2>
+      <a class="sec-link" href="/uz/services" data-i18n="svcAll">Barcha xizmatlar</a>
+    </div>
+    <div class="sec-body svc-rows-wrap">
+      <nav class="svc-rows">
+      <a class="svc-row" href="/uz/services/performance-marketing"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></span><span class="svc-row-name" data-i18n="sn:performance-marketing">Performance Marketing</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></a>
+      <a class="svc-row" href="/uz/services/lead-generation"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><span class="svc-row-name" data-i18n="sn:lead-generation">Lead Generation</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></a>
+      <a class="svc-row" href="/uz/services/google-ads"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><span class="svc-row-name" data-i18n="sn:google-ads">Google Ads</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></a>
+      <a class="svc-row" href="/uz/services/influencer-marketing"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="svc-row-name" data-i18n="sn:influencer-marketing">Influencer Marketing</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></a>
+      <a class="svc-row" href="/uz/services/reels-production"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></span><span class="svc-row-name" data-i18n="sn:reels-production">Reels Production</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></a>
+      <a class="svc-row" href="/uz/services/logo-design"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg></span><span class="svc-row-name" data-i18n="sn:logo-design">Logo &amp; Design</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></a>
+      <a class="svc-row" href="/uz/services/branding"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span><span class="svc-row-name" data-i18n="sn:branding">Branding</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- FOOTER:START (generated from api/_lib/footer.js) -->
+  <footer class="card site-foot" id="siteFooter">
+   <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="/uz" aria-label="Апельсин"><img src="/assets/apelsin-logo.png" alt="Апельсин" width="160" height="22"></a>
+      <p class="sf-about" data-i18n="footAbout">Апельсин — Toshkentdagi performance-marketing agentligi. Biznesingizga lid va sotuv olib keladigan reklama, sayt, kontent va brend yaratamiz.</p>
+      <a class="sf-cta" href="/uz/booking"><span data-i18n="footBook">Bepul konsultatsiya</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+    </div>
+    <nav class="sf-col" aria-label="Toshkentdagi xizmatlar" data-i18n-aria="footServices">
+      <p class="sf-h" data-i18n="footServices">Toshkentdagi xizmatlar</p>
+      <ul>
+        <li><a href="/uz/services/performance-marketing" data-i18n="fs:performance-marketing">Toshkentda performance marketing</a></li>
+        <li><a href="/uz/services/lead-generation" data-i18n="fs:lead-generation">Toshkentda target reklama</a></li>
+        <li><a href="/uz/services/google-ads" data-i18n="fs:google-ads">Toshkentda Google Ads reklama</a></li>
+        <li><a href="/uz/services/web-development" data-i18n="fs:web-development">Toshkentda sayt yaratish</a></li>
+        <li><a href="/uz/services/influencer-marketing" data-i18n="fs:influencer-marketing">Toshkentda blogerlar bilan reklama</a></li>
+        <li><a href="/uz/services/reels-production" data-i18n="fs:reels-production">Toshkentda Reels production</a></li>
+        <li><a href="/uz/services/logo-design" data-i18n="fs:logo-design">Toshkentda logo dizayn</a></li>
+        <li><a href="/uz/services/branding" data-i18n="fs:branding">Toshkentda brending</a></li>
+        <li><a class="sf-all" href="/uz/services" data-i18n="footAllServices">Barcha xizmatlar</a></li>
+      </ul>
+    </nav>
+    <nav class="sf-col" aria-label="Navigatsiya" data-i18n-aria="footNav">
+      <p class="sf-h" data-i18n="footNav">Navigatsiya</p>
+      <ul>
+        <li><a href="/uz" data-i18n="footHome">Bosh sahifa</a></li>
+        <li><a href="/uz/services" data-i18n="services">Xizmatlar</a></li>
+        <li><a href="/uz/blog" data-i18n="footBlog">Marketing blogi</a></li>
+        <li><a href="/uz/booking" data-i18n="footBook">Bepul konsultatsiya</a></li>
+        <li><a href="/uz/bilolalixan" data-i18n="footFounder">Asoschi — Bilol alixan</a></li>
+      </ul>
+    </nav>
+    <div class="sf-col">
+      <p class="sf-h" data-i18n="footContacts">Aloqa</p>
+      <ul>
+        <li><a href="tel:+998338308000">+998 33 830 80 00</a></li>
+        <li><a href="https://t.me/bilolalixans" target="_blank" rel="noopener">Telegram: @bilolalixans</a></li>
+        <li><a href="https://www.instagram.com/bilolalixan" target="_blank" rel="noopener">Instagram: @bilolalixan</a></li>
+        <li><a href="https://www.youtube.com/@bilolalixan" target="_blank" rel="noopener">YouTube: @bilolalixan</a></li>
+        <li><a href="https://www.linkedin.com/in/bilol-alixan-toxirov-828897304" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><span data-i18n="footAddr">Toshkent, O'zbekiston</span></li>
+      </ul>
+    </div>
+    <div class="sf-col sf-req">
+      <p class="sf-h" data-i18n="footReq">Rekvizitlar</p>
+      <dl>
+        <dt data-i18n="footReqBrand">Brend</dt><dd>Апельсин</dd>
+        <dt data-i18n="footReqFounder">Asoschi</dt><dd>Bilol alixan Kemal O'g'li</dd>
+        <dt data-i18n="footReqCity">Manzil</dt><dd data-i18n="footAddr">Toshkent, O'zbekiston</dd>
+        <dt data-i18n="footReqPhone">Telefon</dt><dd>+998 33 830 80 00</dd>
+        <dt data-i18n="footReqSite">Sayt</dt><dd>apelsin.asia</dd>
+      </dl>
+    </div>
+    <div class="sf-bottom">
+      <span>© 2026 Апельсин. <span data-i18n="footRights">Barcha huquqlar himoyalangan.</span></span>
+      <span class="sf-langs"><a href="/services/website-development" hreflang="ru" data-lang-link="ru">Русский</a><a href="/uz/services/website-development" hreflang="uz" data-lang-link="uz" aria-current="true">O'zbekcha</a><a href="/en/services/website-development" hreflang="en" data-lang-link="en">English</a></span>
+    </div>
+   </div>
+  </footer>
+  <!-- FOOTER:END -->
+</div>
+<a class="sticky-cta" href="/uz/booking?service=website-development" data-place="sticky"><span data-i18n="cta">Loyihani muhokama qilish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+
+<script>window.I18N_PAGE = {"uz": {"lpEyebrow": "Sayt yaratish", "h1": "Biznesingiz uchun ishlaydigan <b>sayt</b> yaratamiz", "lead": "Sayt — mijoz sizni qidirganda birinchi ko'radigan narsa. Biz strategiya, dizayn va texnik tomonini birga o'ylab chiqamiz: mijoz sizni tez tushunsin, ishonsin va bemalol murojaat qoldira olsin.", "cta": "Loyihani muhokama qilish", "ctaH": "Loyihani muhokama qilish", "cta2": "Ishimizdan namuna", "painSub": "Sayt mijozlarni qayerda yo'qotadi", "x1t": "Saytingiz yo'q", "x1d": "Mijoz sizni internetda qidiradi-yu, faqat Instagram sahifangizni topadi. Jiddiy qaror uchun bu ko'pincha yetmaydi.", "x2t": "Sayt eskirib qolgan", "x2d": "U bir necha yil oldin qilingan va bugun biznesingiz qanday ishlayotganini ko'rsatmaydi.", "x3t": "Odamlar kiradi, lekin yozmaydi", "x3d": "Nima taklif qilinayotgani tushunarsiz, bog'lanish tugmasi ko'rinmaydi — odam sahifani yopib chiqib ketadi.", "x4t": "Telefonda ochish noqulay", "x4d": "Mijozlarning ko'pi telefondan kiradi, saytda esa hammasi mayda, siljib ketadi va qiyin o'qiladi.", "x5t": "Sekin ochiladi", "x5d": "Sahifa ochilguncha odamning sabri tugaydi va u qidiruvga qaytib ketadi.", "x6t": "Xizmatlaringiz tushunarsiz", "x6d": "Saytdan nima qilishingiz, kimga mos kelishingiz va nega aynan sizni tanlash kerakligi bilinmaydi.", "x7t": "Sayt biznesingizdan pastroq ko'rinadi", "x7d": "Aslida yaxshi ishlaysiz, lekin sayt buni ko'rsatmaydi va mijoz ikkilanib qoladi.", "solSub": "Saytni qanday qilamiz", "i1t": "Avval biznesingizni o'rganamiz", "i1d": "Dizayndan oldin maqsadlaringiz, mijozlaringiz va raqobatchilaringizni tushunib olamiz.", "i2t": "Saytning vazifasini aniqlaymiz", "i2d": "Ariza yig'ishmi, onlayn sotishmi yoki kompaniyani tanishtirishmi — buni boshidanoq hal qilamiz.", "i3t": "UX/UI dizayn", "i3d": "Ko'rishga yoqimli, ishlatishga qulay va brendingizga mos dizayn.", "i4t": "Tuzilma va matnlar", "i4d": "Ma'lumotni mijoz javobni tez topadigan va keyin nima qilishni tushunadigan qilib joylashtiramiz.", "i5t": "Dasturlash", "i5d": "Saytni yozamiz va turli qurilmalarda sinab ko'ramiz.", "i6t": "Telefonga moslashtirish", "i6d": "Sayt telefonda ham kompyuterdagidek qulay ishlaydi.", "i7t": "Texnik SEO", "i7d": "Sayt tez ochiladi va Google uni to'g'ri tushunishi uchun texnik jihatdan tayyorlanadi.", "i8t": "Analitika va ulanishlar", "i8d": "Google Analytics va reklama piksellarini ulaymiz, arizalar esa Telegram yoki CRM'ga tushadi.", "secTypes": "Formatlar", "typesT": "Qanday saytlar qilamiz", "typesS": "Formatni vazifangizga qarab tanlaymiz", "t1t": "Landing", "t1d": "Bitta mahsulot yoki xizmat uchun bitta sahifa. Reklamadan kelganlarni arizaga aylantirish uchun qulay format.", "t2t": "Korporativ sayt", "t2d": "Kompaniya, xizmatlar va portfolio haqida bir necha sahifa. Mijoz siz haqingizda bilishi kerak bo'lgan hamma narsa bir joyda.", "t3t": "Internet-do'kon", "t3d": "Katalog, savat, Payme va Click orqali to'lov, yetkazib berish. Mijoz istalgan vaqtda xarid qila oladi.", "secVal": "Foyda", "valT": "Yaxshi sayt biznesga nima beradi", "valS": "Sayt o'z ishini qilsa, nimalar o'zgaradi", "v1t": "Biznesingiz munosib ko'rinadi", "v1d": "Sayt kompaniyangizni aslida qanday bo'lsa, shunday professional ko'rsatadi.", "v2t": "Mijozga sizga ishonish osonroq", "v2d": "Hammasi tushunarli va puxta bo'lsa, ko'p savollar qo'ng'iroqqacha yechiladi.", "v3t": "Hamma ma'lumot bir joyda", "v3d": "Xizmatlar, shartlar va kontaktlar — mijoz qayta-qayta so'rab o'tirmaydi.", "v4t": "Arizalar yo'qolmaydi", "v4d": "Forma yoki messenjer tugmasidan kelgan ariza darhol Telegram yoki CRM'ingizga tushadi.", "v5t": "Reklama uchun tayyor joy", "v5d": "Reklamani olib boradigan sahifa bor, har bir ariza qayerdan kelgani esa analitikada ko'rinadi.", "v6t": "Mijozga qulay", "v6d": "Keraklisini telefonda ham, kompyuterda ham oson topadi.", "v7t": "Ishning bir qismi onlaynga o'tadi", "v7d": "Kerak bo'lsa, yozilish, arizalar va to'lovni saytga o'tkazamiz.", "lpHowS": "Brifdan ishga tushirishgacha 7 qadam", "p1t": "Brif", "p1d": "Biznesingiz bilan tanishamiz, sayt maqsadi va auditoriyasini kelishib olamiz.", "p2t": "Tahlil va strategiya", "p2d": "Raqobatchilarni ko'rib chiqamiz va mijozning saytdagi arizagacha yo'lini rejalaymiz.", "p3t": "Tuzilma va prototip", "p3d": "Sahifalar sxemasini tuzamiz, siz prototipni tasdiqlaysiz.", "p4t": "Dizayn", "p4d": "Brendingiz uslubida dizayn tayyorlaymiz, siz uni tasdiqlaysiz.", "p5t": "Dasturlash", "p5d": "Saytni yozamiz va ariza formalarini ulaymiz.", "p6t": "Tekshiruv", "p6d": "Saytni barcha qurilmalarda, tezligini va formalar ishini tekshiramiz.", "p7t": "Ishga tushirish", "p7d": "Domen, hosting va analitikani ulaymiz — sayt ishlay boshlaydi.", "secProj": "Loyiha", "caseSub": "Telegram orqali yozilish tugmasi bor sayt", "pc1v": "52", "pc1l": "2,5 oyda sayt tugmasidan kelgan yangi murojaat", "pc2v": "2500", "pc2l": "loyihaning barcha kanallaridan oylik murojaat, avval 400–500 ta edi", "caseText": "Toshkentdagi premium wellness-dam olish maskani. Saytni ishga tushirdik va mijozga yozilish oson bo'lishi uchun Telegram orqali yozilish tugmasini qo'shdik. Sayt Google Ads, blogerlar va eski mijozlarni qaytarish bilan birga ishlaydi.", "secWhy": "Nega biz", "whyT": "Nega Апельсин", "whyS": "Sayt marketingingizning bir qismi bo'ladi", "w1t": "Biz marketologlarmiz", "w1d": "Saytni faqat chiroyli qilmaymiz: reklama, arizalar va sotuvni ham o'ylaymiz.", "w2t": "Bitta jamoa", "w2d": "Strategiya, dizayn, dasturlash va reklama bitta jamoada — turli ijrochilar orasida yugurishingiz shart emas.", "w3t": "Raqamlar ko'rinib turadi", "w3d": "Analitikani ulaymiz va arizalar qayerdan kelayotganini ko'rib turasiz.", "w4t": "Sotuv bilan bog'langan", "w4d": "Arizalar to'g'ridan-to'g'ri sotuv bo'limingizga — Telegram yoki CRM'ga boradi.", "f1q": "Ish nimadan boshlanadi?", "f1a": "Ariza qoldirasiz, biz bog'lanib brif o'tkazamiz: biznesingiz, maqsadlaringiz va saytdan nima kutayotganingizni gaplashamiz. Keyin tuzilma va ish rejasini taklif qilamiz.", "f2q": "Sayt qancha turadi?", "f2a": "Narx sayt turi, sahifalar soni, funksiyalar va ulanishlarga qarab hisoblanadi. Aniq narxni brifdan keyin aytamiz.", "f3q": "Qancha vaqtda tayyor bo'ladi?", "f3a": "Hajmga bog'liq: landing internet-do'kondan tezroq tayyor bo'ladi. Aniq muddatni brifdan keyin aytamiz.", "f4q": "Sayt telefonda qulay bo'ladimi?", "f4a": "Ha. Telefon versiyasi har bir loyihada bor va saytni turli qurilmalarda tekshiramiz.", "f5q": "Hozirgi saytimizni yangilasa bo'ladimi?", "f5a": "Konsultatsiyada hozirgi saytingiz va vazifalaringizni ko'rib chiqamiz, keyin qanday qilish yaxshiroq ekanini birga hal qilamiz.", "f6q": "CRM yoki boshqa tizimlarni ulasa bo'ladimi?", "f6a": "Ha, arizalar Telegram yoki CRM'ga tushishi mumkin. Aynan nimani ulash kerakligini brifda kelishamiz.", "f7q": "Ishga tushgandan keyin ham yordam berasizmi?", "f7a": "Ishga tushirishdan keyingi yordam shartlarini brifda, har bir loyiha uchun alohida kelishamiz.", "lpCtaT": "Biznesingiz uchun yangi raqamli imkoniyatlarni yarating", "lpCtaD": "Loyihangiz haqida aytib bering — maqsadlaringizni va saytingiz qanday bo'lishi kerakligini birga gaplashamiz.", "valNote": "Sayt sotuvga qanchalik yordam berishi mahsulot, reklama va arizalarga qanchalik tez javob berishingizga ham bog'liq."}, "ru": {"lpEyebrow": "Разработка сайтов", "h1": "Делаем <b>сайты</b>, которые работают на ваш бизнес", "lead": "Сайт — первое, что видит клиент, когда ищет вас. Мы продумываем стратегию, дизайн и техническую часть вместе, чтобы человек быстро понял, чем вы полезны, поверил вам и легко оставил заявку.", "cta": "Обсудить проект", "ctaH": "Обсудить проект", "cta2": "Пример работы", "painSub": "Где сайт теряет клиентов", "x1t": "Сайта нет вообще", "x1d": "Клиент ищет вас в интернете и находит только страницу в Instagram. Для серьёзного решения этого часто мало.", "x2t": "Сайт устарел", "x2d": "Его делали несколько лет назад, и сегодня он уже не показывает, как вы работаете.", "x3t": "Заходят, но не пишут", "x3d": "Непонятно, что предлагают, кнопку связи не найти — и человек просто закрывает вкладку.", "x4t": "Неудобно с телефона", "x4d": "Большинство заходят с телефона, а там всё мелко, съезжает и плохо читается.", "x5t": "Долго грузится", "x5d": "Пока страница открывается, человек теряет терпение и возвращается в поиск.", "x6t": "Непонятно, что вы делаете", "x6d": "По сайту не ясно, какие у вас услуги, кому они подходят и почему стоит выбрать вас.", "x7t": "Сайт выглядит слабее бизнеса", "x7d": "На деле вы работаете хорошо, но сайт этого не показывает, и клиент сомневается.", "solSub": "Как мы делаем сайт", "i1t": "Сначала изучаем бизнес", "i1d": "До дизайна разбираемся в ваших целях, клиентах и конкурентах.", "i2t": "Определяем задачу сайта", "i2d": "Собирать заявки, продавать онлайн или рассказывать о компании — решаем это с самого начала.", "i3t": "UX/UI-дизайн", "i3d": "Дизайн, на который приятно смотреть и которым удобно пользоваться, в стиле вашего бренда.", "i4t": "Структура и тексты", "i4d": "Раскладываем информацию так, чтобы клиент быстро нашёл ответ и понял, что делать дальше.", "i5t": "Разработка", "i5d": "Программируем сайт и проверяем его на разных устройствах.", "i6t": "Мобильная версия", "i6d": "С телефона сайтом так же удобно пользоваться, как с компьютера.", "i7t": "Техническое SEO", "i7d": "Сайт быстро открывается и технически подготовлен, чтобы Google правильно его понимал.", "i8t": "Аналитика и интеграции", "i8d": "Подключаем Google Analytics и рекламные пиксели, а заявки приходят в Telegram или CRM.", "secTypes": "Форматы", "typesT": "Какие сайты мы делаем", "typesS": "Формат подбираем под вашу задачу", "t1t": "Лендинг", "t1d": "Одна страница под один продукт или услугу. Удобный формат, чтобы превращать трафик с рекламы в заявки.", "t2t": "Корпоративный сайт", "t2d": "Несколько страниц о компании, услугах и портфолио. Всё, что клиенту нужно о вас узнать, — в одном месте.", "t3t": "Интернет-магазин", "t3d": "Каталог, корзина, оплата через Payme и Click, доставка. Покупать у вас можно в любое время.", "secVal": "Польза", "valT": "Что даёт бизнесу хороший сайт", "valS": "Что меняется, когда сайт делает свою работу", "v1t": "Бизнес выглядит достойно", "v1d": "Сайт показывает компанию такой же профессиональной, какая она есть.", "v2t": "Клиенту проще вам доверять", "v2d": "Когда всё понятно и аккуратно, многие вопросы снимаются ещё до звонка.", "v3t": "Вся информация в одном месте", "v3d": "Услуги, условия и контакты — клиенту не нужно ничего переспрашивать.", "v4t": "Заявки не теряются", "v4d": "Заявка с формы или кнопки мессенджера сразу приходит в ваш Telegram или CRM.", "v5t": "Готовая площадка для рекламы", "v5d": "Рекламе есть куда вести людей, а откуда пришла каждая заявка — видно в аналитике.", "v6t": "Удобно клиенту", "v6d": "Нужное легко найти и с телефона, и с компьютера.", "v7t": "Часть работы переходит в онлайн", "v7d": "Если нужно, переносим на сайт запись, заявки и оплату.", "lpHowS": "7 шагов от брифа до запуска", "p1t": "Бриф", "p1d": "Знакомимся с бизнесом и договариваемся о целях сайта и аудитории.", "p2t": "Анализ и стратегия", "p2d": "Смотрим конкурентов и планируем путь клиента по сайту до заявки.", "p3t": "Структура и прототип", "p3d": "Собираем схему страниц, вы утверждаете прототип.", "p4t": "Дизайн", "p4d": "Рисуем дизайн в стиле вашего бренда, вы его утверждаете.", "p5t": "Разработка", "p5d": "Программируем сайт и подключаем формы заявок.", "p6t": "Проверка", "p6d": "Проверяем сайт на всех устройствах, его скорость и работу форм.", "p7t": "Запуск", "p7d": "Подключаем домен, хостинг и аналитику — и сайт начинает работать.", "secProj": "Проект", "caseSub": "Сайт с записью через Telegram", "pc1v": "52", "pc1l": "новые заявки с кнопки на сайте за 2,5 месяца", "pc2v": "2500", "pc2l": "обращений в месяц по всем каналам проекта, было 400–500", "caseText": "Премиальный wellness-курорт в Ташкенте. Мы запустили сайт и добавили кнопку записи через Telegram, чтобы клиенту было проще записаться. Сайт работает в связке с Google Ads, блогерами и возвратом старых клиентов.", "secWhy": "Почему мы", "whyT": "Почему Апельсин", "whyS": "Сайт как часть вашего маркетинга", "w1t": "Мы маркетологи", "w1d": "Делаем сайт не только красивым: думаем о рекламе, заявках и продажах.", "w2t": "Одна команда", "w2d": "Стратегия, дизайн, разработка и реклама у одной команды — не нужно бегать между подрядчиками.", "w3t": "Цифры на виду", "w3d": "Подключаем аналитику, и вы видите, откуда приходят заявки.", "w4t": "Связь с продажами", "w4d": "Заявки сразу попадают к вашим продажникам в Telegram или CRM.", "f1q": "С чего начинается работа?", "f1a": "Вы оставляете заявку, мы связываемся и проводим бриф: говорим о бизнесе, целях и о том, что вы ждёте от сайта. После этого предлагаем структуру и план работ.", "f2q": "Сколько стоит сайт?", "f2a": "Цена зависит от типа сайта, количества страниц, функций и интеграций. Точную сумму назовём после брифа.", "f3q": "Сколько времени это займёт?", "f3a": "Зависит от объёма: лендинг делается быстрее, чем интернет-магазин. Точные сроки назовём после брифа.", "f4q": "Сайт будет удобен на телефоне?", "f4a": "Да. Мобильная версия есть в каждом проекте, и мы проверяем сайт на разных устройствах.", "f5q": "Можно обновить наш текущий сайт?", "f5a": "На консультации посмотрим ваш сайт и задачи, а потом вместе решим, как лучше поступить.", "f6q": "Можно подключить CRM или другие системы?", "f6a": "Да, заявки могут приходить в Telegram или CRM. Что именно подключить, решим на брифе.", "f7q": "Вы поддерживаете сайт после запуска?", "f7a": "Условия поддержки после запуска обсуждаем на брифе — для каждого проекта отдельно.", "lpCtaT": "Откройте для бизнеса новые возможности в интернете", "lpCtaD": "Расскажите о проекте — обсудим цели и то, каким должен быть ваш сайт.", "valNote": "Насколько сайт поможет продажам, зависит ещё от продукта, рекламы и того, как быстро вы отвечаете на заявки."}, "en": {"lpEyebrow": "Website development", "h1": "We build <b>websites</b> that work for your business", "lead": "Your website is often the first thing a customer sees. We plan the strategy, design and technical side together, so people quickly see how you can help, trust you and find it easy to get in touch.", "cta": "Discuss your project", "ctaH": "Discuss your project", "cta2": "See our work", "painSub": "Where a website loses customers", "x1t": "There’s no website at all", "x1d": "Customers search for you and find only an Instagram page. For a serious decision, that’s often not enough.", "x2t": "The website is out of date", "x2d": "It was built years ago and no longer shows how you work today.", "x3t": "People visit but don’t get in touch", "x3d": "The offer isn’t clear and the contact button is hard to find, so people close the tab.", "x4t": "Awkward on a phone", "x4d": "Most people visit on a phone, where everything is tiny, shifts around and is hard to read.", "x5t": "Slow to load", "x5d": "By the time the page opens, people lose patience and go back to search.", "x6t": "It’s unclear what you do", "x6d": "The site doesn’t explain your services, who they’re for or why to choose you.", "x7t": "The site looks weaker than your business", "x7d": "You do good work, but the site doesn’t show it, so customers hesitate.", "solSub": "How we build a website", "i1t": "We start with your business", "i1d": "Before any design, we get to know your goals, customers and competitors.", "i2t": "We define the site’s job", "i2d": "Collecting enquiries, selling online or presenting the company: we settle that from the start.", "i3t": "UX/UI design", "i3d": "Design that looks good, is easy to use and fits your brand.", "i4t": "Structure and copy", "i4d": "We lay out the information so customers find answers fast and know what to do next.", "i5t": "Development", "i5d": "We build the site and test it on different devices.", "i6t": "Mobile version", "i6d": "The site is as easy to use on a phone as on a computer.", "i7t": "Technical SEO", "i7d": "The site loads fast and is set up so Google can read it properly.", "i8t": "Analytics and integrations", "i8d": "We connect Google Analytics and ad pixels, and enquiries go to Telegram or your CRM.", "secTypes": "Formats", "typesT": "What we build", "typesS": "We pick the format to fit your task", "t1t": "Landing page", "t1d": "One page for one product or service. A handy format for turning ad traffic into enquiries.", "t2t": "Corporate website", "t2d": "Several pages about the company, services and portfolio. Everything customers want to know about you, in one place.", "t3t": "Online store", "t3d": "Catalogue, cart, Payme and Click payments, delivery. Customers can buy from you any time.", "secVal": "Benefits", "valT": "What a good website gives a business", "valS": "What changes when the site does its job", "v1t": "Your business looks the part", "v1d": "The site shows the company as professional as it really is.", "v2t": "Easier for customers to trust you", "v2d": "When everything is clear and well made, many questions are answered before the first call.", "v3t": "Everything in one place", "v3d": "Services, terms and contacts, so customers don’t have to keep asking.", "v4t": "Enquiries don’t get lost", "v4d": "Each enquiry from the form or messenger button lands straight in your Telegram or CRM.", "v5t": "A ready home for your ads", "v5d": "Your ads have somewhere to send people, and analytics show where each enquiry came from.", "v6t": "Easy for customers", "v6d": "What they need is easy to find on a phone or a computer.", "v7t": "Part of the work moves online", "v7d": "If you need it, booking, enquiries and payment move onto the site.", "lpHowS": "7 steps from brief to launch", "p1t": "Brief", "p1d": "We get to know your business and agree on the site’s goals and audience.", "p2t": "Research and strategy", "p2d": "We look at competitors and plan the customer’s path through the site to an enquiry.", "p3t": "Structure and prototype", "p3d": "We map out the pages and you approve the prototype.", "p4t": "Design", "p4d": "We design in your brand style for you to approve.", "p5t": "Development", "p5d": "We build the site and connect the enquiry forms.", "p6t": "Testing", "p6d": "We check the site on every device, its speed and the forms.", "p7t": "Launch", "p7d": "We connect the domain, hosting and analytics, and the site goes live.", "secProj": "Project", "caseSub": "A website with Telegram booking", "pc1v": "52", "pc1l": "new enquiries from the website button in 2.5 months", "pc2v": "2,500", "pc2l": "enquiries a month across all project channels, up from 400–500", "caseText": "A premium wellness retreat in Tashkent. We launched the website and added a Telegram booking button to make booking easier. The site works together with Google Ads, bloggers and a campaign to win back past customers.", "secWhy": "Why us", "whyT": "Why Апельсин", "whyS": "Your website as part of your marketing", "w1t": "We’re marketers", "w1d": "We don’t just make it look good: we build it with ads, enquiries and sales in mind.", "w2t": "One team", "w2d": "Strategy, design, development and ads in one team, so you don’t have to chase different contractors.", "w3t": "The numbers are visible", "w3d": "We set up analytics so you can see where enquiries come from.", "w4t": "Linked to sales", "w4d": "Enquiries go straight to your sales team in Telegram or the CRM.", "f1q": "How do we get started?", "f1a": "You leave a request, we get in touch and run a brief: your business, goals and what you want from the site. Then we propose a structure and a work plan.", "f2q": "How much does a website cost?", "f2a": "It depends on the type of site, the number of pages, features and integrations. We give an exact price after the brief.", "f3q": "How long will it take?", "f3a": "It depends on the scope: a landing page is quicker than an online store. We give exact timelines after the brief.", "f4q": "Will the site work well on phones?", "f4a": "Yes. Every project includes a mobile version, and we test the site on different devices.", "f5q": "Can you update our current website?", "f5a": "At the consultation we’ll look at your site and goals, then decide together on the best way forward.", "f6q": "Can you connect a CRM or other systems?", "f6a": "Yes, enquiries can go to Telegram or a CRM. We decide exactly what to connect during the brief.", "f7q": "Do you support the site after launch?", "f7a": "We agree support terms for each project during the brief.", "lpCtaT": "Open new online opportunities for your business", "lpCtaD": "Tell us about your project and we’ll talk through your goals and what your site should do.", "valNote": "How much the site helps sales also depends on the product, the ads and how quickly you answer enquiries."}};</script>
+<script src="/assets/landing.js" defer=""></script>
+<script src="/assets/sales.js" defer=""></script>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/theme.js"></script>
+</body></html>

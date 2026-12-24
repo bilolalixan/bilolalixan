@@ -32,6 +32,8 @@ const SERVICES = {
   'reels-production': 'Reels Production',
   'logo-design': 'Logo & Design',
   'branding': 'Branding',
+  'website-development': 'Web-sayt yaratish (landing)',
+  'targeting': 'Targeting (landing)',
 };
 const LANGS = { uz: "O'zbek", ru: 'Rus', en: 'Ingliz' };
 

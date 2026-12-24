@@ -392,6 +392,13 @@ document.getElementById('shareBtn').addEventListener('click', async () => {
   }
   let i = 0, sending = false, lastErr = null;
 
+  // Yandex Metrica goals: the service slug only, never what the visitor typed.
+  const goal = (name) => { if (typeof window.ym === 'function') window.ym(113189110, 'reachGoal', name, { service: service || 'none' }); };
+  let begun = false;
+  const begin = () => { if (!begun) { begun = true; goal('form_start'); } };
+  form.addEventListener('input', begin);
+  form.addEventListener('click', (e) => { if (e.target.closest('.opt')) begin(); });
+
   const answers = { industry: null, staff: null, budget: null, goals: [] };
 
   function show(n, dir = 1) {
@@ -496,7 +503,7 @@ document.getElementById('shareBtn').addEventListener('click', async () => {
 
   function source() {
     const q = new URLSearchParams(location.search);
-    const utm = ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => q.get(k)).filter(Boolean).join(' / ');
+    const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].map((k) => q.get(k)).filter(Boolean).join(' / ');
     if (utm) return utm;
     try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) return r.host; } catch (_) {}
     return '';
@@ -518,6 +525,7 @@ document.getElementById('shareBtn').addEventListener('click', async () => {
       const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'failed');
+      goal('lead_sent');
       $('bookCard').style.display = 'none';
       $('doneCard').classList.add('show');
       $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
