@@ -101,9 +101,9 @@ const PAGES = [
   } },
   // Ad landing page
   { path: '/services/targeting', file: 'services/targeting.html', meta: {
-    ru: ["Таргетированная реклама для бизнеса в Ташкенте — Апельсин", "Таргетинг и платная реклама: исследование аудитории, стратегия, креативы, тесты и аналитика. Instagram, Facebook, Telegram Ads и Google Ads. Апельсин, Ташкент."],
-    uz: ["Biznes uchun target reklama Toshkentda — Апельсин", "Targeting va pullik reklama: auditoriya tahlili, strategiya, kreativlar, testlar va analitika. Instagram, Facebook, Telegram Ads va Google Ads. Апельсин, Toshkent."],
-    en: ["Targeted advertising for business in Tashkent — Апельсин", "Targeting and paid ads: audience research, strategy, creatives, tests and analytics. Instagram, Facebook, Telegram Ads and Google Ads. Апельсин, Tashkent."],
+    ru: ["AI Lead-to-Sales: таргет и AI-администратор для отдела продаж — Апельсин", "Таргет и AI-администратор фильтруют обращения с рекламы и передают вашему оператору готового клиента. Для среднего и крупного бизнеса, от $750 в месяц."],
+    uz: ["AI Lead-to-Sales: target va AI administrator — Апельсин", "Target va AI administrator reklama murojaatlarini saralaydi va operatoringizga tayyor mijozni yetkazadi. O'rta va yirik bizneslar uchun, oyiga $750 dan."],
+    en: ["AI Lead-to-Sales: targeted ads and an AI administrator — Апельсин", "Targeted ads and an AI administrator filter ad enquiries and hand your operator a ready customer. For mid-size and large businesses, from $750 a month."],
   } },
 ];
 

@@ -2,7 +2,7 @@
    1. Adds this page's service and the visit's UTM tags to the /booking links,
       so a lead from an ad campaign keeps its page and source.
    2. Sends click goals to the site's existing Yandex Metrica counter:
-      cta_click (booking buttons), phone_click (tel: links) and
+      cta_click (booking buttons and on-page application links), phone_click (tel: links) and
       messenger_click (Telegram links). Parameters hold only the page and the
       button position, never personal data. */
 (function () {
@@ -36,7 +36,7 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href');
-    if (/\/booking/.test(href)) goal('cta_click', { landing: landing, place: a.getAttribute('data-place') || 'link' });
+    if (/\/booking/.test(href) || href === '#ariza') goal('cta_click', { landing: landing, place: a.getAttribute('data-place') || 'link' });
     else if (/^tel:/.test(href)) goal('phone_click', { landing: landing });
     else if (/t\.me\//.test(href)) goal('messenger_click', { landing: landing });
   });
