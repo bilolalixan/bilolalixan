@@ -1,5 +1,6 @@
 // Vercel serverless function: receives a consultation request from /booking
-// and posts it as a lead card to the Telegram group through The Hub Robot
+// (or a partnership application from the /services/targeting landing, sent
+// with kind "partner") and posts it as a lead card to the Telegram group through The Hub Robot
 // (the same bot as the feedback form: TG_TOKEN / TG_CHAT_ID env vars).
 // The form sends option codes; they are turned into Uzbek labels here so the
 // group always reads the lead in one language.
@@ -95,6 +96,65 @@ function card(l) {
   return lines.join('\n');
 }
 
+// Partnership application from the AI Lead-to-Sales landing (/services/targeting).
+const PARTNER = {
+  check: { c1: '$50 gacha', c2: '$50 – $150', c3: '$150 – $300', c4: '$300 – $1 000', c5: '$1 000+' },
+  leads: { l1: '100 gacha', l2: '100 – 300', l3: '300 – 1 000', l4: '1 000+' },
+  budget: { b0: "Hozircha yo'q", b1: '$500 gacha', b2: '$500 – $1 500', b3: '$1 500 – $5 000', b4: '$5 000+' },
+};
+
+function validatePartner(b) {
+  const lead = {
+    name: str(b.name, 80),
+    company: str(b.company, 120),
+    product: str(b.product, 120),
+    check: PARTNER.check[b.check] ? b.check : null,
+    leads: PARTNER.leads[b.leads] ? b.leads : null,
+    budget: PARTNER.budget[b.budget] ? b.budget : null,
+    team: str(b.team, 120),
+    phone: String(b.phone || '').replace(/[^\d+]/g, ''),
+    telegram: str(b.telegram, 40).replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, ''),
+    consent: b.consent === true,
+    lang: LANGS[b.lang] ? b.lang : 'uz',
+    source: str(b.source, 200),
+  };
+  const errors = [];
+  ['name', 'company', 'product', 'team'].forEach((k) => { if (lead[k].length < 2) errors.push(k); });
+  ['check', 'leads', 'budget'].forEach((k) => { if (!lead[k]) errors.push(k); });
+  const digits = lead.phone.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 15) errors.push('phone');
+  if (lead.telegram && !/^[A-Za-z0-9_]{4,32}$/.test(lead.telegram)) errors.push('telegram');
+  if (!lead.consent) errors.push('consent');
+  return { lead, errors };
+}
+
+const fmtPhone = (p) => {
+  const d = p.replace(/\D/g, '');
+  return d.length === 12 && d.startsWith('998')
+    ? `+998 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}`
+    : '+' + d;
+};
+
+function partnerCard(l) {
+  const lines = [
+    '🤝 <b>Yangi ariza — AI Lead-to-Sales (hamkorlik)</b>',
+    '',
+    `👤 <b>Ism va lavozim:</b> ${esc(l.name)}`,
+    `🏢 <b>Kompaniya, soha, shahar:</b> ${esc(l.company)}`,
+    `🧩 <b>Asosiy xizmat/mahsulot:</b> ${esc(l.product)}`,
+    `💵 <b>O'rtacha chek:</b> ${esc(PARTNER.check[l.check])}`,
+    `📥 <b>Oyiga murojaatlar:</b> ${esc(PARTNER.leads[l.leads])}`,
+    `💰 <b>Reklama byudjeti (oyiga):</b> ${esc(PARTNER.budget[l.budget])}`,
+    `👥 <b>Operatorlar va CRM:</b> ${esc(l.team)}`,
+    '',
+    `📞 <b>Telefon:</b> ${esc(fmtPhone(l.phone))}`,
+  ];
+  if (l.telegram) lines.push(`✈️ <b>Telegram:</b> @${esc(l.telegram)}`);
+  lines.push('✅ Biznes bo\'yicha aloqaga rozilik berdi');
+  lines.push('', `🌐 Til: ${LANGS[l.lang]}${l.source ? ` · Manba: ${esc(l.source)}` : ''}`);
+  return lines.join('\n');
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method' });
 
@@ -108,12 +168,13 @@ module.exports = async (req, res) => {
   // Bots: hidden honeypot field, or a form "filled" in under 4 seconds.
   if (body.hp || (Number(body.elapsed) > 0 && Number(body.elapsed) < 4000)) return res.status(200).json({ ok: true });
 
-  const { lead, errors } = validate(body);
+  const partner = body.kind === 'partner';
+  const { lead, errors } = partner ? validatePartner(body) : validate(body);
   if (errors.length) return res.status(400).json({ ok: false, error: 'invalid', fields: errors });
 
   const payload = {
     chat_id: TG_CHAT_ID,
-    text: card(lead),
+    text: partner ? partnerCard(lead) : card(lead),
     parse_mode: 'HTML',
     link_preview_options: { is_disabled: true },
   };
@@ -137,3 +198,5 @@ module.exports = async (req, res) => {
 
 module.exports.validate = validate;
 module.exports.card = card;
+module.exports.validatePartner = validatePartner;
+module.exports.partnerCard = partnerCard;

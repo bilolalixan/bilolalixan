@@ -1,0 +1,125 @@
+/* AI Lead-to-Sales landing (/services/targeting): hero sample chat, model
+   tables, calculator and the application form. Builds on sales.css. */
+
+/* Hero: text plus a sample operator screen. */
+.lts-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.lts-hero > .eyebrow { margin-bottom: -22px; }
+.lts-note { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink3); max-width: 52ch; }
+.lts-flow { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line2); max-width: 560px; }
+.lts-flow li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 0; border-bottom: 1px solid var(--line2); font-size: 14.5px; color: var(--ink2); }
+.lts-flow b { font-weight: 600; color: var(--ink); }
+.lts-flow span[aria-hidden] { color: var(--ink3); }
+
+.lts-phone { position: relative; margin: 0; width: 100%; max-width: 360px; justify-self: center; padding: 14px; border-radius: 34px; border: 1px solid var(--line2); background: var(--card); }
+.lts-screen { border-radius: 24px; background: var(--card2); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; }
+.lts-tag { display: inline-block; font-size: 12.5px; line-height: 1.3; color: var(--ink3); border: 1px solid var(--line2); border-radius: 100px; padding: 4px 11px; }
+.lts-phone > .lts-tag { position: absolute; top: -12px; left: 22px; background: var(--bg); }
+.lts-tag-inline { margin: 0 0 14px; }
+.lts-msg { margin: 0; max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: 13.5px; line-height: 1.45; }
+.lts-msg.in { align-self: flex-start; background: var(--bg); color: var(--ink); border-bottom-left-radius: 6px; }
+.lts-msg.out { align-self: flex-end; background: var(--ink); color: var(--bg); border-bottom-right-radius: 6px; }
+.lts-mini { margin-top: 4px; padding: 12px 13px; border-radius: 16px; border: 1px solid var(--line2); background: var(--bg); }
+.lts-mini-h { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.lts-mini-h i { width: 8px; height: 8px; border-radius: 50%; background: #34c759; }
+.lts-mini dl, .lts-card dl { margin: 0; display: grid; gap: 6px; }
+.lts-mini dl div { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 8px; font-size: 12.5px; line-height: 1.4; }
+.lts-mini dt, .lts-card dt { color: var(--ink3); }
+.lts-mini dd, .lts-card dd { margin: 0; color: var(--ink); }
+
+/* The main call to action is larger here and may wrap on narrow phones. */
+.lts-hero .chip-cta, .lts-chips .chip-cta { height: auto; min-height: 48px; padding: 12px 20px; font-size: 14.5px; line-height: 1.25; white-space: normal; max-width: 100%; }
+.lts-hero .chip-cta svg, .lts-chips .chip-cta svg { flex: none; }
+
+/* Model tables: numbers stay on one line. */
+.lts-tbl td > span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.lts-tbl tr { padding: 14px 0; }
+.lts-tbl tbody tr:last-child td > span:last-child { font-weight: 600; color: var(--ink); }
+.lts-h3 { margin: 48px 0 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; color: var(--ink); }
+.lts-p { margin: 14px 0 22px; font-size: 15px; line-height: 1.6; color: var(--ink2); max-width: 64ch; }
+.lts-small { margin: 16px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink3); max-width: 70ch; }
+.lts-chips { margin-top: 28px; }
+
+/* Calculator */
+.lts-calc { display: grid; gap: 22px; align-items: start; }
+.lts-calc fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; align-content: start; }
+.lts-calc legend { padding: 0; margin-bottom: 12px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.lts-f { display: grid; gap: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink2); }
+.lts-f small { font-size: 12.5px; color: var(--ink3); }
+.lts-f input, .lts-in input, .lts-in select {
+  width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2);
+  background: transparent; color: inherit; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none;
+}
+.lts-f input { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lts-f input:focus, .lts-in input:focus, .lts-in select:focus { outline: 2px solid currentColor; outline-offset: 1px; }
+.lts-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--ink2); cursor: pointer; }
+.lts-check input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: currentColor; }
+.lts-res { margin-top: 32px; }
+.lts-stats { margin-bottom: 0; }
+.lts-stats dt { font-variant-numeric: tabular-nums; }
+.lts-stats div:last-child:nth-child(odd) { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+.lts-sens { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink2); }
+.lts-sens b { color: var(--ink); white-space: nowrap; }
+.lts-neg { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid #ff453a; color: #ff453a; font-size: 14.5px; font-weight: 500; }
+.lts-neg[hidden] { display: none; }
+
+/* Operator card */
+.lts-card { max-width: 560px; padding: 22px; border-radius: 22px; border: 1px solid var(--line2); }
+.lts-card .lts-tag { margin-bottom: 16px; }
+.lts-card dl { gap: 0; }
+.lts-card dl div { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line2); font-size: 14.5px; line-height: 1.45; }
+.lts-card + .lts-p { margin-top: 24px; }
+
+.lts-price { margin: 0 0 24px; font-size: clamp(40px, 11vw, 64px); font-weight: 300; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+
+/* Application form inside the inverted band. */
+.lts-form { margin-top: 30px; display: grid; gap: 14px; max-width: 720px; }
+.lts-form[hidden], .lts-ok[hidden] { display: none; }
+.lts-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lts-in { display: grid; gap: 6px; font-size: 13.5px; opacity: 0.92; }
+.lts-in input, .lts-in select { border-color: color-mix(in srgb, currentColor 30%, transparent); }
+.lts-in input::placeholder { color: inherit; opacity: 0.45; }
+.lts-in select { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+.lts-in select option { color: #111; background: #fff; }
+.lts-in.bad input, .lts-in.bad select, .lts-consent.bad { outline: 2px solid #ff453a; outline-offset: 1px; border-radius: 12px; }
+.lts-form .lts-check { color: inherit; opacity: 0.85; }
+.lts-form .cta-btn { justify-self: start; border: 0; cursor: pointer; font-family: inherit; margin-top: 6px; }
+.lts-form .cta-btn[disabled] { opacity: 0.6; cursor: default; }
+.lts-micro { margin: 0; font-size: 13.5px; line-height: 1.5; opacity: 0.65; max-width: 56ch; }
+.lts-err { margin: 0; font-size: 14px; font-weight: 500; color: #ff6b61; }
+.lts-ok { margin-top: 30px; max-width: 560px; padding: 22px; border-radius: 20px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.lts-ok h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.lts-ok p { margin: 8px 0 0; opacity: 0.75; font-size: 15px; line-height: 1.55; }
+#ariza .cta-acts { margin-top: 26px; }
+#ariza h2 { font-size: clamp(28px, 7.4vw, 40px); max-width: 24ch; }
+
+@media (min-width: 700px) {
+  .lts-calc { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .lts-calc fieldset:first-child { grid-row: span 2; }
+  .lts-form { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+  .lts-form > .lts-consent, .lts-form > .lts-err, .lts-form > .cta-btn, .lts-form > .lts-micro { grid-column: 1 / -1; }
+  .lts-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lts-stats div:nth-child(2n) { padding-left: 0; border-left: 0; }
+  .lts-stats div:not(:nth-child(3n+1)) { padding-left: 16px; border-left: 1px solid var(--line2); }
+  .lts-stats div:last-child:nth-child(odd) { grid-column: auto; padding-left: 16px; border-left: 1px solid var(--line2); }
+}
+@media (min-width: 1024px) {
+  .lts-hero { grid-template-columns: var(--col) minmax(0, 1fr) minmax(280px, 340px); column-gap: var(--gap); row-gap: 0; align-items: start; }
+  .lts-hero > .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+  .lts-hero-text { grid-column: 2; grid-row: 1; }
+  .lts-hero .h1 { font-size: clamp(44px, 4.3vw, 76px); }
+  .lts-phone { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; }
+  .lts-calc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lts-calc fieldset:first-child { grid-row: auto; }
+  .lts-h3 { font-size: 28px; margin-top: 72px; }
+  .lts-p { font-size: 16px; }
+  .lts-tbl th[scope="row"] { width: 34%; font-size: 16px; font-weight: 500; }
+  .lts-tbl td { width: 22%; }
+  .lts-tbl th, .lts-tbl td { padding: 16px 20px 16px 0; vertical-align: baseline; }
+  .lts-tbl td > span:last-child { font-size: 17px; }
+  .lts-stats dt { font-size: clamp(40px, 4vw, 64px); }
+  .lts-stats div { padding: 24px 20px 24px 0; }
+  .lts-stats div:not(:nth-child(3n+1)) { padding-left: 20px; }
+  .lts-price { font-size: clamp(56px, 5vw, 88px); }
+  .cta-band .lts-form, .cta-band .lts-ok { grid-column: 2; }
+  #ariza h2 { font-size: clamp(40px, 3.6vw, 60px); }
+}
